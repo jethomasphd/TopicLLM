@@ -1,0 +1,106 @@
+TopicLLM manuscript submission notes
+
+Unzip the collection and select the PDF or editable Word file for the article you are depositing. The manuscript files are supplied exactly as archived. Enter the title, byline, abstract and related links in the deposit form. The full dissertation is supplied as its original PDF. For either chapter preprint, use the five-author byline below and link the dissertation for its appendices.
+
+The two chapter preprints preserve the text of Chapters 4 and 5 from abstract through conclusion. Each standalone edition has its own byline, pagination and reference list drawn from the dissertation bibliography. Both chapter PDFs and their Word files list only Jacob E. Thomas in the embedded author field, although five authors appear on each title page. The dissertation committee reviewed these studies. The separate methodology paper describes the later Python implementation and its Trump tutorial.
+
+1. Doctoral dissertation
+
+Alcohol Marketing on Social Media During the COVID-19 Pandemic: Historical Perspectives, Modern Evidence, and Future Regulation
+
+Jacob Edward Thomas. Doctor of Philosophy, The University of Texas at Austin, August 2025. Supervisor: Keryn E. Pasch.
+Dissertation PDF (304 pages): https://topicllm.dev/THOMAS-PRIMARY-2025.pdf
+Original dissertation abstract (pp. 6–8): https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=6
+Research library: https://topicllm.dev/research/
+
+Original abstract, verbatim from the dissertation, pp. 6–8
+
+This dissertation examines alcohol industry marketing on social media during the COVID-19 pandemic through three complementary lenses: historical perspectives, modern evidence, and future regulation. These historical perspectives illustrate the alcohol industry's propensity to leverage new communication technologies, capitalize on vulnerable people, and promote lasting media portrayals. Previous empirical research establishes links between alcohol marketing exposure and increased consumption, particularly among vulnerable populations such as young adults. Additionally, emerging studies during the pandemic identified specific alcohol marketing themes including isolation drinking, delivery services, and corporate social responsibility messaging on social media platforms. Building on this foundation, this dissertation investigates how the alcohol industry's pandemic-era strategies may represent a continuation of longstanding patterns of technological adaptation and targeting of vulnerable populations, now manifested through digital platforms during a period of heightened societal stress.
+
+For this dissertation, two original studies analyzed nearly 6,000 tweets from major alcohol brands and over 486,000 tweets from twitter users before, during, and after initial COVID-19 lockdowns (January 2019-July 2021). Study 1 employed topic modeling, sentiment analysis, and A.I.-based classification to identify five primary marketing themes, with three showing significant increases during lockdowns: Alcohol Delivery & Isolation Drinking (+91.2%), Restaurant Support (corporate social responsibility-themed) (+189.5%), and Social Media Promotions (+150.0%). Notably, two themes, Alcohol Delivery & Isolation Drinking and Social Media Promotions, remained elevated post-lockdown, suggesting companies continued with these types of messages. The pandemic-emphasized themes displayed stronger emotional dimensions, potentially exploiting heightened psychological vulnerabilities during the COVID-19 pandemic.
+
+Study 2 used cross-lagged panel modeling to examine bidirectional influences between alcohol brand tweets and user-generated content. Findings revealed a significant unidirectional pathway: increased potential exposure to alcohol brand tweets promoting alcohol delivery and isolation drinking predicted subsequent increases in similar user-generated content, with no significant inverse association. This suggests that alcohol brand tweets influenced user-generated tweets during this time period rather than individual tweets influencing alcohol brand tweets.
+
+The empirical findings align with the historical perspectives and highlight how the alcohol industry may have leveraged communication technology during a crisis to appeal to a vulnerable population through messaging that contained high levels of emotional language as identified through linguistic analysis. Based on these insights, the dissertation proposes a regulatory framework including platform-level interventions (content moderation, enhanced age verification, algorithmic transparency), and industry accountability measures (mandatory reporting, liability frameworks, corporate social responsibility standards, and crisis marketing codes).
+
+This research contributes to understanding alcohol marketing dynamics across time, particularly during societal disruptions, and provides evidence-based recommendations for mitigating public health risks associated with digital alcohol marketing practices.
+
+2. Study 1 — Chapter 4 preprint
+
+Alcohol Marketing on Twitter During the COVID-19 Pandemic: Theme Identification, Prevalence Comparison, and Sentiment Analysis
+
+Jacob E. Thomas, Dhiraj Murthy, Miguel Pinedo, Alexandra Loukas, Keryn E. Pasch
+Chapter 4 of the dissertation, pp. 148–179. Separate preprint, 27 pages.
+Chapter reader: https://topicllm.dev/studies/1/
+Preprint PDF: https://topicllm.dev/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf
+Editable Word file: https://topicllm.dev/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.docx
+
+Original abstract, verbatim from the preprint, pp. 1–2
+
+Introduction: During the COVID-19 pandemic, increased social media use and targeted digital marketing by alcohol companies potentially heightened consumer exposure to alcohol advertising. This study aimed to identify themes used in tweets by alcohol brands early in the pandemic, determine if the prevalence of these themes differed across time, and characterize the sentiment used in the themes.
+
+Method: We analyzed 5,872 tweets from 11 prominent alcohol companies on Twitter between January 2019 and July 2021. Themes were identified using a BERTopic modeling approach informed by the Themes and Topics system. We leveraged the GPT-4o Large Language Model for topic interpretation, alongside human evaluation for thematic validation. Theme prevalence was assessed by comparing tweets from pre- (January 2019 - January 2020), peri- (March 2020 - May 2020), and post-pandemic response periods (June 2020 - July 2021) using proportional z-tests. Sentiment analysis using Linguistic Inquiry and Word Count (LIWC) assessed cognitive, emotional, and excitative characteristics of thematic content, informed by the Differential Susceptibility to Media Effects Model (DSMM).
+
+Results: Five primary themes emerged: Alcohol Delivery and Isolation Drinking, Restaurant Support, Social Media Promotions, Sports, and Gaming. Alcohol Delivery and Isolation Drinking, Restaurant Support, and Social Media Promotions themes had significantly higher prevalence during the peri-pandemic response period compared to pre- and post-pandemic response periods (p<0.003). Alcohol Delivery and Isolation Drinking, and Social Media Promotions had significantly higher prevalence during the post-pandemic response period compared to the pre-pandemic response period (p<0.003). The Sports and Gaming themes remained statistically stable across periods. Sentiment analysis revealed that Alcohol Delivery and Isolation Drinking, Restaurant Support, and Social Media Promotions utilized stronger emotional and excitative appeals, while Sports and Gaming were more cognitively oriented and neutral.
+
+Discussion: The findings suggest that alcohol companies adopted marketing content on social media that emphasized emotionally engaging and action-oriented messaging about ordering delivery alcohol, drinking while staying home, engaging with alcohol brands on social media, and supporting restaurants; and that some of this content remained in use at higher rates after the early pandemic period. Future research linking these themes with consumer behavior is needed. Understanding these dynamics is essential to developing effective policies and protective measures against exploitative marketing strategies during future crises.
+
+3. Study 2 — Chapter 5 preprint
+
+Alcohol Information Dynamics During Crisis: A Longitudinal Analysis of Bidirectional Influence Between Alcohol Industry Marketing and User-Generated Content on Twitter During the COVID-19 Pandemic
+
+Jacob E. Thomas, Dhiraj Murthy, Miguel Pinedo, Alexandra Loukas, Keryn E. Pasch
+Chapter 5 of the dissertation, pp. 180–205. Separate preprint, 23 pages.
+Chapter reader: https://topicllm.dev/studies/2/
+Preprint PDF: https://topicllm.dev/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf
+Editable Word file: https://topicllm.dev/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.docx
+
+Original abstract, verbatim from the preprint, pp. 1–2
+
+Introduction: During the COVID-19 pandemic, alcohol consumption and related mortality increased among young adults in the U.S., coinciding with increased social media use. Given the documented influence of alcohol marketing on drinking behaviors, this study examines the bidirectional association between alcohol industry social media marketing and user-generated content related to alcohol delivery and isolation drinking on Twitter during early pandemic lockdowns.
+
+Method: We conducted a longitudinal analysis combining industry tweets from 11 major alcohol brands (n=704 tweets) and user-generated tweets from 66,303 U.S. Twitter users (n=486,786 tweets), collected during two periods: early during the pandemic lockdown (March 25-April 30, 2020) and later in the lockdown (May 1-31, 2020). Tweets were classified using GPT-4o to identify content related to alcohol delivery and isolation drinking. Potential exposure to alcohol brand tweets was quantified as a standardized composite score integrating user friend count, tweet frequency, and alcohol brand tweet volume. A cross-lagged panel model assessed bidirectional temporal associations.
+
+Results: Analysis revealed an asymmetrical association. Early potential exposure to alcohol brand tweets significantly predicted subsequent user-generated content about alcohol delivery and isolation drinking (β = 0.05, p<0.01), indicating each standard deviation increase in potential exposure corresponded to a 5% greater likelihood of generating related content later. Conversely, early user-generated content did not significantly predict subsequent potential exposure to alcohol brand tweets (β = 0.01, p=0.639). High temporal stability emerged for both potential exposure (β = 0.85, p<0.01) and user-generated content (β = 2.76, p<0.01).
+
+Discussion: Findings highlight the unidirectional influence of alcohol industry marketing on user-generated content during crisis periods. The absence of a bidirectional influence underscores industry-driven messaging rather than an industry response to public discourse. Given established links between alcohol marketing and drinking behaviors, these results advocate for strengthened regulatory oversight of digital alcohol advertising during public health crises. Future research should explore the dynamics of alcohol information over extended periods and across diverse crisis contexts.
+
+Affiliations and contact for both chapter preprints
+
+Jacob E. Thomas, Miguel Pinedo, Alexandra Loukas and Keryn E. Pasch: Department of Kinesiology and Health Education, The University of Texas at Austin, Austin, TX, USA.
+Dhiraj Murthy: School of Journalism and Media, The University of Texas at Austin, Austin, TX, USA.
+Corresponding author: Jacob E. Thomas, jethomasphd@gmail.com.
+
+4. Current software paper
+
+TopicLLM: software for turning short texts into human-defined, checked themes
+
+Jacob E. Thomas · jethomasphd@gmail.com
+Software paper for pilot release 0.7.0, 23 November 2026. The work grew out of the dissertation studies. Its worked tutorial uses a separate public archive.
+Web edition: https://topicllm.dev/paper/
+PDF (10 pages): https://topicllm.dev/preprints/TopicLLM_Software_Paper_2026-11-23.pdf
+Editable Word file: https://topicllm.dev/preprints/TopicLLM_Software_Paper_2026-11-23.docx
+Software and citation record: https://github.com/jethomasphd/TopicLLM
+Tutorial: https://topicllm.dev/tutorial/
+
+Original Summary, verbatim from the software paper, p. 1
+
+Topic models find recurring language, but measuring how often a defined theme occurs also requires interpretation, a codebook and a check against people. TopicLLM is pilot software, originating in dissertation research at The University of Texas at Austin, that connects five stages: transformer-based topic discovery, repeated large language model (LLM) naming, human theme definition, a classifier check, and prevalence reporting. A coding agent can execute every computational stage; the software stops at the decisions that belong to researchers and binds each decision to the evidence it approved. We add a simple rule for choosing a topic solution: no topic may hold a majority of the documents. We demonstrate the workflow in a tutorial on Donald Trump's Twitter archive, discovering themes in 7,805 campaign posts and looking for them in his 26,239 first-term posts. In a human-coded random sample of 250 first-term posts, 84% (95% CI 79–88%) fit a campaign theme, and 33% (28–39%) criticized political opponents. The LLM classifier matched the human consensus on 70% of the sample and failed its 85% target: on the same posts it assigned 34% to the residual category, where people assigned 16%, and on the full corpus 40%. The tutorial shows the check doing its job. The software has not been independently validated.
+
+Related materials for the chapter records
+
+The dissertation's printed page numbers match the physical PDF pages used in these links. Chapter 4 spans pp. 148–179 and Chapter 5 spans pp. 180–205.
+Chapter 4 in the dissertation: https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=148
+Chapter 5 in the dissertation: https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=180
+
+Study 1 cites Appendix 1 on topic discovery (pp. 230–235), Appendix 2 on topic naming (pp. 236–237), Appendix 3 on classification (p. 238) and Appendix 4 on the sentiment-analysis output (p. 239). Study 2 cites Appendix 3. These appendices are in the full dissertation.
+Appendices in the dissertation: https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=230
+S1 — topic discovery: https://topicllm.dev/S1_bertopic_optimization.txt
+S2 — topic naming: https://topicllm.dev/S2_democratic_topic_naming.txt
+S3 — text classification: https://topicllm.dev/S3_llm_classification.txt
+Appendix 4 — LIWC output: https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=239
+
+Rights and attribution
+
+The dissertation carries a 2025 copyright notice for Jacob Edward Thomas. The repository describes its inclusion under the terms of its deposit. The repository identifies the software code as MIT-licensed and project-authored documentation and maintained methods as CC BY 4.0 unless separately marked. Existing preprint editions retain their stated terms. Neither chapter preprint states a Creative Commons license. A deposit license choice for those works should reflect the authors' permissions. Third-party quoted posts retain their original rights, and the dissertation research datasets are not distributed with these files.
+Material-specific terms: https://github.com/jethomasphd/TopicLLM/blob/main/LICENSE-CONTENT.md

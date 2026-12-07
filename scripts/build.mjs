@@ -1,5 +1,6 @@
 import {mkdir, cp, readFile, writeFile, stat, rm, readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -18,6 +19,7 @@ await mkdir(dist, {recursive:true});
 await cp(path.join(root,'docs'), path.join(root,'dist'), {recursive:true,
   filter:source=>path.basename(source)!=='topicllm-research-source.zip' &&
     (!source.endsWith('.whl') || path.basename(source).startsWith(`topicllm_research-${release}-`))});
+execFileSync(process.platform==='win32'?'python':'python3', ['scripts/package-manuscripts.py'], {cwd:root, stdio:'inherit'});
 // Version the complete browser code/style set, including module imports, so a
 // returning visitor cannot combine a new page with a cached earlier interface.
 async function siteFiles(dir){

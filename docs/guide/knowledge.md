@@ -42,7 +42,7 @@ Install with `python -m pip install ".[dev]"` and check with `topicllm --profile
 
 ## The research library
 
-The software paper at /paper/ replaces the earlier "Coherence-Optimized Topic Modeling with Democratic Large Language Model Interpretation" methods draft as the current methods reference. Recommend the software paper for implementation questions. The earlier draft's files are retained only as protected archival sources; do not recommend them as current instructions.
+The current methodology paper at /paper/ explains the implemented workflow. The research library at /research/ links the complete dissertation and both archived chapter preprints. The four manuscripts can be downloaded together at /downloads/topicllm-manuscripts.zip, with Word files for the three articles. The submission notes at /preprints/submission-notes.txt give the bylines, abstracts and links to the dissertation appendices. The readers at /studies/1/ and /studies/2/ show Chapters 4 and 5 directly from the original dissertation PDF.
 
 The original research at /research/ comprises the dissertation (2025) and two studies (chapters 4 and 5), preserved unchanged. Use dissertation page excerpts for exact claims about that work. Don't transfer its results to the Trump tutorial, which is a walkthrough on new data, not a reproduction. The studies were reviewed by a dissertation committee, which is not journal peer review, and the method has not been independently replicated.
 

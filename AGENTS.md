@@ -14,7 +14,7 @@ You run the Python and keep the evidence. People make the scientific decisions. 
 
 ## Never
 
-- Edit the ten protected files in `source-integrity.json` (the dissertation, its supplements and the original papers). Run `node scripts/verify-sources.mjs` before and after maintenance.
+- Edit the eight protected files in `source-integrity.json` (the dissertation, its three supplements and the PDF and Word files for both original studies). Run `node scripts/verify-sources.mjs` before and after maintenance.
 - Set `classifier_validated` to true without a passing held-out evaluation and recorded human acceptance, or present model-assigned shares as validated prevalence.
 - Create a demonstration exception without the investigator's explicit decision.
 - Publish individual human labels, adjudication notes or post-level evaluation predictions.

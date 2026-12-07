@@ -1,11 +1,22 @@
 <p align="center"><img src="docs/assets/topicllm-mark.svg" width="64" alt=""></p>
 <h1 align="center">TopicLLM</h1>
 <p align="center"><b>You’ve spotted a theme. How common is it?</b></p>
-<p align="center"><a href="https://topicllm.dev/">Project website</a> · <a href="#use-your-own-data">Start with your data</a> · <a href="#try-the-free-offline-check">Run without an agent</a> · <a href="https://topicllm.dev/paper/">Read the methodology paper</a></p>
+<p align="center"><a href="https://topicllm.dev/">Project website</a> · <a href="#use-your-own-data">Start with your data</a> · <a href="#try-the-free-offline-check">Run without an agent</a> · <a href="#papers-and-downloads">Papers and downloads</a></p>
 
 TopicLLM is open-source Python software for descriptive content analysis of survey responses, public comments, and social posts. Your coding agent runs the software to group similar texts. Your team reads examples and writes a codebook defining each theme. Two researchers independently label a sample and resolve disagreements. Comparing their decisions with the model’s labels helps you judge whether to use it to count the rest.
 
 > **Research pilot.** TopicLLM grew out of Jacob E. Thomas's UT Austin dissertation and its two studies of alcohol-related Twitter posts during COVID-19. Independent validation is still needed. [Research library](https://topicllm.dev/research/) · [Replication reports](https://github.com/jethomasphd/TopicLLM/issues)
+
+## Papers and downloads
+
+| Work | What it covers | Manuscript |
+|---|---|---|
+| **Full dissertation** · Jacob Edward Thomas, UT Austin, 2025 | *Alcohol Marketing on Social Media During the COVID-19 Pandemic*. Includes both studies, their references and the appendices. | [PDF · 304 pages](THOMAS-PRIMARY-2025.pdf?raw=true) |
+| **Study 1** · Chapter 4 preprint | Which themes did alcohol brands use on Twitter, and how did their prevalence and sentiment vary across pandemic periods? | [PDF](docs/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf?raw=true) · [Word](docs/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.docx?raw=true) |
+| **Study 2** · Chapter 5 preprint | How did potential exposure to alcohol marketing relate to what users posted later about alcohol delivery and drinking in isolation? | [PDF](docs/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf?raw=true) · [Word](docs/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.docx?raw=true) |
+| **Methodology paper** · Jacob E. Thomas | *TopicLLM: software for turning short texts into human-defined, checked themes*. Explains what the agent runs, where researchers make decisions and how to check the resulting counts. | [Read online](https://topicllm.dev/paper/) · [PDF](docs/preprints/TopicLLM_Software_Paper_2026-11-23.pdf?raw=true) · [Word](docs/preprints/TopicLLM_Software_Paper_2026-11-23.docx?raw=true) |
+
+**[Download all four works (ZIP)](https://topicllm.dev/downloads/topicllm-manuscripts.zip)**. The bundle includes the archived chapter preprints and [submission notes](https://topicllm.dev/preprints/submission-notes.txt) with titles, bylines, abstracts and links to the appendices. To read the original dissertation pages, open [Chapter 4 (Study 1)](https://topicllm.dev/studies/1/) or [Chapter 5 (Study 2)](https://topicllm.dev/studies/2/).
 
 ## Use your own data
 
@@ -114,12 +125,6 @@ The recorded evidence lives in [`docs/data/trump/campaign/`](docs/data/trump/cam
 | `scripts/` | Builders (figures, tutorial, shell, PDF, guide index) and checkers |
 | `worker/` | The Cloudflare Worker: live lab, Ask guide, quotas |
 | Root `S1–S3`, `THOMAS-PRIMARY-2025.pdf` | The original dissertation and its supplements, protected byte for byte |
-
-## Software paper and original research
-
-The current methods reference is [*TopicLLM: software for turning short texts into human-defined, checked themes*](https://topicllm.dev/paper/) by Jacob E. Thomas. It explains the workflow, links it to the implementation and presents the Trump example. It replaces the earlier methods draft as the guide to this software.
-
-The dissertation and two original studies stand on their own, unchanged, in the [research library](https://topicllm.dev/research/). They were reviewed by a dissertation committee, which is not journal peer review. The software develops a reusable topic-to-theme workflow; it does not implement every analysis in those studies.
 
 ## License and citation
 

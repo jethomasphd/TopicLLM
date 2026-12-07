@@ -50,7 +50,8 @@ def main():
         if responses.exists():
             check_responses(responses.read_bytes(), responses.relative_to(ROOT))
             checked += 1
-        for relative in ('data/trump/campaign-evidence.zip', 'downloads/topicllm-research-source.zip'):
+        for relative in ('data/trump/campaign-evidence.zip', 'downloads/topicllm-research-source.zip',
+                         'downloads/topicllm-manuscripts.zip'):
             archive = public / relative
             if archive.exists():
                 check_archive(archive.read_bytes(), archive.relative_to(ROOT))

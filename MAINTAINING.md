@@ -14,6 +14,8 @@ Edit the sources, then rebuild; never hand-edit generated output.
 | `docs/data/trump/tutorial.json` and the tutorial's topic table | `python scripts/build-tutorial.py` | recorded run, codebook, theme map |
 | Shared head, navigation and footer on interior pages | `python scripts/site_shell.py` | `<!--shell-*-->` markers in each interior page |
 | `docs/preprints/TopicLLM_Software_Paper_2026-11-23.pdf` | `python scripts/render-methods.py` (needs `.[docs]`) | `docs/paper/index.html` and the figures |
+| `docs/preprints/TopicLLM_Software_Paper_2026-11-23.docx` | `python scripts/render-methods-docx.py` (needs `.[docs]`) | The same article and figures as the PDF |
+| `dist/downloads/topicllm-manuscripts.zip` | `python scripts/package-manuscripts.py` (also runs during the site build) | Full dissertation PDF, three article PDF/Word pairs and `docs/preprints/submission-notes.txt` |
 | `worker/guide-sources.json` | `python scripts/build-guide.py` (needs `.[docs]`) | `docs/guide/knowledge.md`, the maintained docs and pages, and dissertation page text |
 
 The homepage is maintained directly in `docs/index.html`, with `docs/home.css` and `docs/js/home.js`. Its chart uses the three period shares from Study 1, Table 3. Interior pages use `docs/style.css` and the shared shell. Shared behavior is in `docs/js/site.js`, the live lab in `docs/js/lab.js`, and the Ask panel in `docs/js/guide.js` with `docs/guide.css`. Keep research figures consistent with their cited sources.
@@ -45,6 +47,7 @@ python scripts/build-tutorial.py
 python scripts/site_shell.py
 python scripts/build-guide.py
 python scripts/render-methods.py
+python scripts/render-methods-docx.py
 python -m pytest dtm_pipeline/tests -q
 python -m build --wheel --outdir dist_wheels
 python scripts/package-release.py
@@ -59,7 +62,7 @@ The `docs` extra pins the tools used to rebuild the guide index and the paper PD
 
 Keep exactly one wheel for the version declared in `pyproject.toml`; older versions are ignored. The packager includes source, selected public Trump data and licenses, excludes private runs and credentials, and writes the served wheel's download hash. Full repository downloads use GitHub's current-main archive; record its commit for an analysis. The locally generated source ZIP is excluded from static hosting because accumulated research evidence can exceed Cloudflare's [25 MiB per-file limit](https://developers.cloudflare.com/workers/platform/limits/).
 
-The build copies `docs`, PDF.js and unchanged archival sources into `dist`; it verifies all ten protected source hashes. Publish the built assets, not raw `docs`. CI installs the wheel outside the checkout and runs the offline quickcheck on Windows/Ubuntu and Python 3.11/3.12. This lightweight matrix is not a full ML numerical-equivalence test.
+The build copies `docs`, PDF.js and the archival sources into `dist` and verifies every hash in `source-integrity.json`. The manifest protects the original dissertation, both chapter preprints in PDF and Word, and the three dissertation code supplements. Publish the built `dist` directory. CI installs the wheel outside the checkout and runs the offline quickcheck on Windows/Ubuntu and Python 3.11/3.12.
 
 ## Secrets and endpoints
 

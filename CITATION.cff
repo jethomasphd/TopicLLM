@@ -31,6 +31,7 @@ preferred-citation:
 references:
   - type: article
     title: "Alcohol Marketing on Twitter During the COVID-19 Pandemic: Theme Identification, Prevalence Comparison, and Sentiment Analysis"
+    url: "https://topicllm.dev/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf"
     status: preprint
     year: 2026
     authors:
@@ -41,6 +42,7 @@ references:
       - {family-names: Pasch, given-names: Keryn E.}
   - type: article
     title: "Alcohol Information Dynamics During Crisis: A Longitudinal Analysis of Bidirectional Influence Between Alcohol Industry Marketing and User-Generated Content on Twitter During the COVID-19 Pandemic"
+    url: "https://topicllm.dev/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf"
     status: preprint
     year: 2026
     authors:
@@ -52,8 +54,9 @@ references:
   - type: thesis
     title: "Alcohol Marketing on Social Media During the COVID-19 Pandemic: Historical Perspectives, Modern Evidence, and Future Regulation"
     thesis-type: "Doctoral dissertation"
+    url: "https://topicllm.dev/THOMAS-PRIMARY-2025.pdf"
     year: 2025
     institution:
       name: "The University of Texas at Austin"
     authors:
-      - {family-names: Thomas, given-names: Jacob E.}
+      - {family-names: Thomas, given-names: Jacob Edward}

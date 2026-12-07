@@ -5,9 +5,17 @@ import {guideCall,guideResult,GUIDE_VERSION} from './guide.js';
 import {publicLimits} from './limits.js';
 export {validateCall};
 export {DemoQuota} from './quota.js';
-// The current methods manuscript. Superseded working PDFs redirect here; rename it in this one place.
-export const CURRENT_METHODS_PDF='/preprints/TopicLLM_Software_Paper_2026-11-23.pdf';
-const SUPERSEDED_METHODS_PDFS=['/preprints/TopicLLM_Methods_Revised_2026-11-16.pdf','/preprints/TopicLLM_Methods_2026-11-17.pdf','/preprints/TopicLLM_Methods_2026-11-18.pdf','/preprints/TopicLLM_Methods_2026-11-19.pdf','/preprints/TopicLLM_Methods_2026-11-20.pdf'];
+const CURRENT_METHODS='/preprints/TopicLLM_Software_Paper_2026-11-23';
+export const CURRENT_METHODS_PDF=CURRENT_METHODS+'.pdf';
+const SUPERSEDED_METHODS=new Map([
+  ['/preprints/TopicLLM_Methods_Revised_2026-11-16.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/TopicLLM_Methods_2026-11-17.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/TopicLLM_Methods_2026-11-18.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/TopicLLM_Methods_2026-11-19.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/TopicLLM_Methods_2026-11-20.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.pdf', CURRENT_METHODS_PDF],
+  ['/preprints/Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.docx', CURRENT_METHODS+'.docx']
+]);
 const CANONICAL_HOSTS=['topicllm.dev','www.topicllm.dev','topicllm.jethomasphd.workers.dev'];
 // Retired pages move permanently into the new site map. Only the page itself
 // moves (`/data`, `/data/`, `/data/index.html`); files beneath it are untouched.
@@ -49,7 +57,8 @@ export default {async fetch(request,env){
   // Withdrawn dissertation data must not be served by stale asset paths.
   if(path==='/S4_liwc_output.csv'||path.startsWith('/data/reference_run/')||path.startsWith('/data/study1/')||path==='/data/live-examples.json'||path.startsWith('/downloads/topicllm_research-0.4.0')||path==='/validation/results.json'||path.startsWith('/data/demonstration_')||path==='/data/study-demo.json'||path==='/data/study.json'||path.startsWith('/validation/synthetic-')||path==='/validation/legacy-synthetic-results.json')
     return new Response('This dataset or download has been withdrawn. Visit https://topicllm.dev for the current public demonstration.',{status:410,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
-  if(path!==CURRENT_METHODS_PDF&&SUPERSEDED_METHODS_PDFS.includes(path))return Response.redirect('https://topicllm.dev'+CURRENT_METHODS_PDF,302);
+  const currentManuscript=SUPERSEDED_METHODS.get(path);
+  if(currentManuscript)return Response.redirect('https://topicllm.dev'+currentManuscript,302);
   if(path==='/downloads/topicllm-research-source.zip')return Response.redirect('https://github.com/jethomasphd/TopicLLM/archive/refs/heads/main.zip',302);
   // Keep existing API clients on their origin; browser navigation uses the primary domain.
   const navigation=['GET','HEAD'].includes(request.method)&&!path.startsWith('/api/');

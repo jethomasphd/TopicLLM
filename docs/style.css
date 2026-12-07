@@ -135,6 +135,7 @@ main { display: block; }
 .current-paper { margin: 40px 0 56px; padding: 26px; border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); }
 .current-paper h2 { font-size: 1.6rem; line-height: 1.25; }
 .current-paper .links { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-bottom: 0; }
+.collection-downloads { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .archive-heading { font-size: 1.8rem; }
 .proof figure { margin: 0; }
 .proof img { width: 100%; display: block; }

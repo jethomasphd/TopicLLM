@@ -63,15 +63,13 @@ test('withdrawn public data and old wheels cannot fall through to assets',async(
  }
 });
 
-test('superseded working manuscripts redirect while the protected original remains available',async()=>{
- const env={ASSETS:{fetch:async()=>new Response('original source')}};
- for(const name of ['TopicLLM_Methods_Revised_2026-11-16.pdf','TopicLLM_Methods_2026-11-17.pdf','TopicLLM_Methods_2026-11-18.pdf','TopicLLM_Methods_2026-11-19.pdf']){
+test('superseded manuscripts redirect to the current software paper in the requested format',async()=>{
+ const env={ASSETS:{fetch:async request=>new Response(new URL(request.url).pathname)}};
+ for(const name of ['TopicLLM_Methods_Revised_2026-11-16.pdf','TopicLLM_Methods_2026-11-17.pdf','TopicLLM_Methods_2026-11-18.pdf','TopicLLM_Methods_2026-11-19.pdf','TopicLLM_Methods_2026-11-20.pdf','Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.pdf','Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.docx']){
+  const currentPath=name.endsWith('.docx')?'/preprints/TopicLLM_Software_Paper_2026-11-23.docx':CURRENT_METHODS_PDF;
   const response=await worker.fetch(new Request('https://topicllm.dev/preprints/'+name),env);
-  assert.equal(response.status,302);assert.equal(response.headers.get('Location'),'https://topicllm.dev'+CURRENT_METHODS_PDF);
+  assert.equal(response.status,302);assert.equal(response.headers.get('Location'),'https://topicllm.dev'+currentPath);
+  const current=await worker.fetch(new Request(response.headers.get('Location')),env);
+  assert.equal(current.status,200);assert.equal(await current.text(),currentPath);
  }
- // The configured current manuscript is served, never redirected to itself.
- const current=await worker.fetch(new Request('https://topicllm.dev'+CURRENT_METHODS_PDF),env);
- assert.equal(current.status,200);assert.equal(await current.text(),'original source');
- const original=await worker.fetch(new Request('https://topicllm.dev/preprints/Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.pdf'),env);
- assert.equal(await original.text(),'original source');
 });

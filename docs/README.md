@@ -13,7 +13,7 @@ The [homepage](https://topicllm.dev/) introduces the research question and the f
 | `assets/figures/` | The figures used by the site, the paper and the README (`scripts/build-figures.py`) |
 | `data/trump/corpus.csv` | The tutorial archive: 34,416 posts, 2015-06-16 to 2021-01-08 ([data card](data/README.md)) |
 | `data/trump/campaign/` | The recorded tutorial: candidates, ballots, codebook, aggregate evaluation, human-sample shares, selection rule, classifier counts |
-| `preprints/` | The software paper's PDF and the original papers (protected) |
+| [`preprints/`](preprints/) | PDF and editable Word files for the two chapter preprints and the methodology paper, plus [submission notes](preprints/submission-notes.txt). The [four-work collection](https://topicllm.dev/downloads/topicllm-manuscripts.zip) also includes the complete dissertation. |
 | `protocol.json` | The machine-readable protocol |
 | `guide/knowledge.md` | The Ask guide's briefing |
 

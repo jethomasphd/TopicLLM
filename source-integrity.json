@@ -1,6 +1,6 @@
 {
   "baseline_commit": "16a2f53",
-  "policy": "Preserve source bytes; revisions use new filenames.",
+  "policy": "Preserve the original bytes of the dissertation, its chapter preprints in both formats and its three code supplements.",
   "files": [
     {
       "path": "S1_bertopic_optimization.txt",
@@ -21,16 +21,6 @@
       "path": "THOMAS-PRIMARY-2025.pdf",
       "bytes": 18884432,
       "sha256": "1f2cddd10fc297420b2e5f744fd69daae409038a01149f3a89f499ed4a79a129"
-    },
-    {
-      "path": "docs/preprints/Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.docx",
-      "bytes": 170306,
-      "sha256": "ba9f6eb6610b30a758fe828c8a09241e2c402f7892270ad52d4732c195bf0915"
-    },
-    {
-      "path": "docs/preprints/Thomas_et_al_Methods_Coherence-Optimized_Topic_Modeling.pdf",
-      "bytes": 243148,
-      "sha256": "a65f59e33ede7ee81fd13b3799f64b14394313739fd3391eae1e66b8aafb0778"
     },
     {
       "path": "docs/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.docx",
