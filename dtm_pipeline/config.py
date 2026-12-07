@@ -1,10 +1,8 @@
 """
 config.py — Single source of truth for the democratic topic modeling pipeline.
 
-Defaults follow the maintained methods implementation described in:
-the standalone working manuscript, "TopicLLM: From Campaign Topics to
-Presidential Theme Prevalence." Change values here, not in the stage scripts,
-so a run remains auditable from one file.
+The current software paper is at https://topicllm.dev/paper/.
+Set study-specific values in a run configuration so the choices can be audited together.
 """
 
 import os

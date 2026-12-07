@@ -2,7 +2,7 @@
 
 This package runs TopicLLM's five stages: discover topics, propose names, define themes through human review, check classifications, and report theme shares. If you are new to the workflow, start with the [browser tutorial](https://topicllm.dev/tutorial/) or the [current software paper](https://topicllm.dev/paper/).
 
-For a project you will adapt with a coding agent, fork or clone the repository and install from its root with `python -m pip install ".[dev]"`, adding `".[ml]"` for topic discovery. Commands are in [REPRODUCE.md](../REPRODUCE.md); agent rules are in [AGENTS.md](../AGENTS.md).
+For a project with your own data, open your fork in a coding agent. From the repository root, install the base package with `python -m pip install .`. Add the machine-learning dependencies with `python -m pip install ".[ml]"` when you are ready to discover topics. See the [setup guide](https://topicllm.dev/use/), [stage commands](../REPRODUCE.md), and [agent instructions](../AGENTS.md).
 
 For the package alone, download the wheel from the [release page](https://github.com/jethomasphd/TopicLLM/releases) and run these commands in the download directory:
 
@@ -16,7 +16,7 @@ The offline check verifies the bundled archive without model calls. It is the fi
 | Module | Stage | What it does |
 |---|---|---|
 | `sampling.py` | — | Reads the CSV (configurable `text_column`/`id_column`), applies date windows, rejects duplicate IDs and invalid dates, hashes the selection |
-| `stage1_topic_discovery.py`, `selection_rule.py` | Discover | Randomized BERTopic search over 1,200 candidates; selects the highest c<sub>v</sub> coherence among candidates where no topic holds more than `max_topic_share` of documents and there are at least `min_topics`; records the unconstrained winner and a sensitivity table |
+| `stage1_topic_discovery.py`, `selection_rule.py` | Discover | Searches BERTopic settings (1,200 candidates in the tutorial). Selects the highest c<sub>v</sub> coherence among eligible candidates. The largest topic may contain at most `max_topic_share` of assigned documents, excluding outliers. Each candidate must have at least `min_topics` topics. |
 | `selection.py` | Discover | `topicllm-select-candidate`: a researcher adopts a different saved candidate, with a recorded rationale |
 | `stage2_democratic_naming.py` | Name | Repeated LLM naming with a declared vote budget; raw ballots and tallies |
 | `stage3_synthesis_worksheet.py`, `synthesis_review.py`, `review.py` | Define | Local review workspace, import of the two researchers' decisions, evidence-bound approval |

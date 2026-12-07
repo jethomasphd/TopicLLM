@@ -10,7 +10,7 @@ The site has four parts. The Tutorial (/tutorial/) walks through the method on D
 
 ## The five steps, plainly
 
-1. **Discover.** BERTopic groups posts by meaning. The search tries 1,200 settings and scores each by c_v coherence. Coherence alone favors a few topics dominated by common words, so the rule is: no topic may hold a majority of the documents, and among the remaining candidates the highest coherence wins.
+1. **Discover.** BERTopic groups posts by meaning. The tutorial searches 1,200 settings and scores them by c_v coherence. With its 0.5 cap, no topic may hold more than half of the documents assigned to a topic. Outliers are excluded from this denominator. The eligible candidate with the highest coherence wins.
 2. **Name.** An LLM names each topic many times (500 in the tutorial). The most common name is a proposal, not a decision. Consistency is not correctness.
 3. **Define.** Two researchers read the posts, decide which topics share a meaning, and write a codebook: definitions, what to include and exclude, examples, and a rule for posts that fit several themes.
 4. **Check.** A random held-out sample is drawn first. Two people code it separately, without seeing the model's answers, then resolve their disagreements. A classifier is chosen on a separate practice sample, frozen, and then tested on the held-out sample. The gate is agreement above 85% with every theme found at least once, and people must also accept the errors.

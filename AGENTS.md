@@ -4,7 +4,7 @@ You run the Python and keep the evidence. People make the scientific decisions. 
 
 ## Always
 
-1. **Start free.** Run `topicllm --profile quickcheck` and then `--plan`. Before any paid call, show the user the plan's call count and rough cost and get an explicit total budget. Pass it with `--budget-usd`. Keep API keys in the user's environment, never in files, configs or chat.
+1. **Start free.** Confirm the research question, local CSV path and text column. Run `topicllm --profile quickcheck`, then plan the researcher's configured corpus with `topicllm --profile research --config my-config.json --stages all --plan`. Before paid calls, explain which data the provider receives, show the estimated calls and cost, and get an explicit total budget. Pass it with `--budget-usd`. Keep API keys in the user's environment and private data and run outputs out of Git.
 2. **Run the maintained scripts.** Never write plausible tables, labels or results in place of executed output. If a budget or call ceiling runs out, stop and report what is missing.
 3. **Keep everything.** Keep configs, seeds, every topic candidate, ballots, raw responses, assignments, exclusions, the API ledger and the commit hash. Don't overwrite earlier evidence; start a new output folder for a changed analysis.
 4. **Stop at the four human decisions** and prepare the evidence for each: (a) adopting a topic solution, (b) the theme map and codebook, written by two researchers, (c) two independent human coding passes followed by adjudication, and (d) accepting the classifier after reading its errors. You may draft suggestions, clearly labeled as drafts. You may never fill in, simulate or attest any of these steps, or invent reviewer names. Model labels are never a human benchmark.

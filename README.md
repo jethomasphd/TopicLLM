@@ -1,9 +1,9 @@
 <p align="center"><img src="docs/assets/topicllm-mark.svg" width="64" alt=""></p>
 <h1 align="center">TopicLLM</h1>
-<p align="center"><b>Which themes appear in your texts, and how often?</b></p>
-<p align="center"><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork TopicLLM</a> · <a href="https://topicllm.dev/use/">Use your own data</a> · <a href="https://topicllm.dev/tutorial/">Try the browser tutorial</a> · <a href="https://topicllm.dev/research/">Read the original research</a></p>
+<p align="center"><b>You’ve spotted a theme. How common is it?</b></p>
+<p align="center"><a href="https://topicllm.dev/">Project website</a> · <a href="#use-your-own-data">Start with your data</a> · <a href="#try-the-free-offline-check">Run without an agent</a> · <a href="https://topicllm.dev/paper/">Read the methodology paper</a></p>
 
-TopicLLM is open-source Python software for descriptive content analysis. It groups similar texts so you can read examples and define what counts as a theme. Two researchers code a sample independently, then compare their agreed labels with the classifier's choices. That check tells you whether to use the classifier to count themes across the collection.
+TopicLLM is open-source Python software for descriptive content analysis of survey responses, public comments, and social posts. Your coding agent runs the software to group similar texts. Your team reads examples and writes a codebook defining each theme. Two researchers independently label a sample and resolve disagreements. Comparing their decisions with the model’s labels helps you judge whether to use it to count the rest.
 
 > **Research pilot.** TopicLLM grew out of Jacob E. Thomas's UT Austin dissertation and its two studies of alcohol-related Twitter posts during COVID-19. Independent validation is still needed. [Research library](https://topicllm.dev/research/) · [Replication reports](https://github.com/jethomasphd/TopicLLM/issues)
 
@@ -26,13 +26,16 @@ The files are read locally. When you approve OpenAI calls, naming sends topic wo
 
 ## What you are looking at
 
-This repository contains the **Python software**, a **worked example with public evidence**, and the **website and software paper** that explain how to use it. The original dissertation and two research studies are preserved separately as the project's research foundation.
+The [methodology paper](https://topicllm.dev/paper/) explains how the Python workflow turns topic clusters into checked theme counts. The [dissertation and original studies](https://topicllm.dev/research/) show where the method came from. The [worked tutorial](https://topicllm.dev/tutorial/) lets you practice on a different public dataset.
 
 The example asks whether themes found in Donald Trump's **first presidential campaign** also appear during his **first term**. It discovers topics in campaign posts from June 16, 2015 to Election Day 2016, then applies human-defined themes to posts from January 20, 2017 through the archive's end on January 8, 2021. It shows the method on a familiar public corpus; it does not reproduce the dissertation's findings.
 
 A **topic** groups texts with similar language. A **theme** is a meaning researchers define after reading those texts. A **codebook** records definitions, inclusion and exclusion rules, and examples. Several topics can become one theme. The classifier applies that codebook, and its assignments are checked against human coding before they can support research claims.
 
-<img src="docs/assets/figures/pipeline.svg" alt="The five-stage workflow: discover topics, propose names, define themes with human review, check classifications against human coding, and report theme shares." width="100%">
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/assets/figures/pipeline-narrow.svg">
+  <img src="docs/assets/figures/pipeline.svg" alt="The five-stage workflow: discover topics, propose names, define themes with human review, check classifications against human coding, and report theme shares." width="100%">
+</picture>
 
 ## Try the free, offline check
 
@@ -89,7 +92,7 @@ These are the completed example's costs, not a quote for another corpus. Start w
 
 </details>
 
-## Check every number yourself
+## Reproduce the tutorial metrics
 
 No private data or API calls needed:
 
@@ -105,9 +108,9 @@ The recorded evidence lives in [`docs/data/trump/campaign/`](docs/data/trump/cam
 
 | Path | What it is |
 |---|---|
-| `dtm_pipeline/` | The Python package (`topicllm` command): stages, provenance, local review and coding interfaces |
-| `examples/` | Tutorial and your-data configurations, plus a tiny synthetic CSV |
-| `docs/` | The website, the paper, figures, data cards and the tutorial's public evidence |
+| [dtm_pipeline/](dtm_pipeline/) | The Python package, command-line tools, and local review and coding interfaces |
+| [examples/](examples/) | Tutorial and own-data configurations, plus a small synthetic CSV |
+| [docs/](docs/) | The website, paper, figures, data cards, and tutorial evidence |
 | `scripts/` | Builders (figures, tutorial, shell, PDF, guide index) and checkers |
 | `worker/` | The Cloudflare Worker: live lab, Ask guide, quotas |
 | Root `S1–S3`, `THOMAS-PRIMARY-2025.pdf` | The original dissertation and its supplements, protected byte for byte |

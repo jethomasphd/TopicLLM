@@ -330,6 +330,34 @@ def fig_naming() -> str:
 # ------------------------------------------------- phone-width variants ---
 # Labels sit above their marks so text stays legible at 390 px.
 
+def fig_pipeline_narrow() -> str:
+    """Stack the five stages so a phone reader can follow the decisions."""
+    width, card_height, gap = 288, 86, 12
+    stages = [
+        ("Discover", "Read examples from each", "cluster and choose topics.", True),
+        ("Name", "A language model proposes", "names over repeated runs.", False),
+        ("Define", "Two researchers write", "the rules for each theme.", True),
+        ("Check", "Compare model labels with", "independent human coding.", True),
+        ("Report", "If the check passes, report", "each theme’s share.", False),
+    ]
+    body = []
+    for index, (name, first_line, second_line, human_review) in enumerate(stages):
+        y = 2 + index * (card_height + gap)
+        if index:
+            body.append(line(width / 2, y - gap, width / 2, y, "grey", 1.5))
+        body.append(rect(2, y, width - 4, card_height, "bg", rx=10,
+                         stroke="amber" if human_review else "rule"))
+        body.append(text(14, y + 27, name, "ink", 22, weight=600))
+        if human_review:
+            body.append(text(width - 14, y + 26, "Human review", "amber", 16, "end", 600))
+        body.append(text(14, y + 52, first_line, "ink2", 18))
+        body.append(text(14, y + 74, second_line, "ink2", 18))
+    height = 4 + len(stages) * card_height + (len(stages) - 1) * gap
+    return svg(width, height, body, "The TopicLLM workflow",
+               "Discover, name, define, check and report. Researchers choose the topics, "
+               "write the codebook and check the classifier against independent human coding.")
+
+
 def fig_finding_narrow() -> str:
     data, rows = prevalence_rows()
     W, L, R, rowh, top = 400, 4, 52, 46, 36
@@ -399,7 +427,8 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     figures = {"pipeline": fig_pipeline(), "selection": fig_selection(), "finding": fig_finding(),
                "proof": fig_proof(), "compare": fig_compare(), "confusion": fig_confusion(), "naming": fig_naming(),
-               "finding-narrow": fig_finding_narrow(), "proof-narrow": fig_proof_narrow(),
+               "pipeline-narrow": fig_pipeline_narrow(), "finding-narrow": fig_finding_narrow(),
+               "proof-narrow": fig_proof_narrow(),
                "compare-narrow": fig_compare_narrow()}
     for name, content in figures.items():
         (OUT / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")

@@ -28,7 +28,7 @@ Analytic roles: campaign discovery (2015-06-16–2016-11-08; 7,805 posts), trans
 python scripts/prepare-trump-data.py --source /path/to/tweets.csv
 ```
 
-Discovery outputs are measured model results, not human annotations. The site provides small live examples and visitor-authored draft synthesis; research classification requires researcher-approved themes and an independent benchmark. The application has a frozen, human-reviewed 12-theme codebook. A fresh research run starts without pre-approved themes; using the example codebook does not supply approval or validation for another study.
+Discovery produces model-generated topics. The browser tutorial lets visitors propose a topic name and code five posts using its frozen, human-reviewed 12-theme codebook. In a new research run, researchers use the local review workspace to define and approve their own themes, then check the classifier against an independently coded sample.
 
 ## Live examples from the same corpus
 
