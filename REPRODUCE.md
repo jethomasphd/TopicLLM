@@ -4,13 +4,21 @@ Every command, from the free install check to the final report. Part A reruns th
 
 ## 0. Install and check
 
-Python 3.11 or newer, in a fresh environment.
+Clone your [fork](https://github.com/jethomasphd/TopicLLM/fork) and open a terminal at the repository root. Use Python 3.11 or newer and choose the block for your shell. Keep this shell open for the later commands.
 
 ```bash
-git clone https://github.com/jethomasphd/TopicLLM && cd TopicLLM
-python -m venv .venv
-source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install ".[dev]"
+# macOS / Linux
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+topicllm --profile quickcheck --output-dir runs/quickcheck
+```
+
+```powershell
+# Windows PowerShell
+py -3 -m venv .venv
+$env:PATH = (Resolve-Path .venv\Scripts).Path + ';' + $env:PATH
+python -m pip install .
 topicllm --profile quickcheck --output-dir runs/quickcheck
 ```
 
@@ -41,8 +49,9 @@ The search makes 50 base fits and reduces each to every topic ceiling from 2 to 
 
 ### 2. Name
 
+Set `OPENAI_API_KEY` in your local shell environment before paid steps. Keep the key out of config files, Git and conversations with your agent. OpenAI receives topic words and your domain description for naming, and the full document and approved codebook for each LLM classification.
+
 ```bash
-export OPENAI_API_KEY=...   # in your shell, never in a config file, a chat or Git
 topicllm --profile research --config research-config.json --stages 2,3 --plan
 topicllm --profile research --config research-config.json --stages 2,3 --budget-usd YOUR_TOTAL
 ```
@@ -101,18 +110,20 @@ topicllm --profile research --config research-approved.json --stages 5
 
 ## Part B · Your own text
 
-One CSV, one row per document. Required: a text column. Recommended: a unique ID column. Optional: a `date` column (`YYYY-MM-DD`), needed only for discovery and target windows.
+Put your CSV in the local `private/` folder (ignored by Git), or use a local path outside the repository. Use one row per document and a column of text. To restrict discovery or measurement to a time window, include a `date` column with `YYYY-MM-DD` values.
 
-```bash
-cp examples/your-data-config.json my-config.json
-# edit: input_csv, text_column, id_column, domain_context, output_dir
+Copy `examples/your-data-config.json` to `my-config.json`. Edit `input_csv`, `text_column`, `domain_context` and `output_dir`. A relative path is resolved from the directory where you run the command. If the CSV has a stable ID column such as `response_id`, add `"id_column": "response_id"` to use it. An existing `post_id` column is recognized automatically. Without an ID column, the starter uses row positions, so preserve the source file and row order for the duration of the study.
+
+From the repository root, in the same shell as the installation:
+
+```sh
 topicllm --profile research --config my-config.json --stages all --plan
 ```
 
-Then follow steps 1–5 above with `my-config.json`. Notes:
+Check the selected record count and cost estimate. Follow steps 1–3 with `my-config.json` in place of `research-config.json`. After importing the researchers' synthesis, use the approved configuration it produces for steps 4 and 5.
 
 - **Stopwords:** `"stopwords_file": null` uses NLTK's English list. The bundled default adds Twitter tokens (`rt`, `https`, `amp`, `realdonaldtrump`) and warns you if you use it on other data.
-- **Windows:** without dates, discovery and measurement use the same documents. That's fine for describing one collection, but the tutorial's campaign-to-term separation is stronger when you have it.
+- **Time windows.** With the starter settings, discovery and measurement use the same documents. Set the two windows when the research question calls for separate periods.
 - **Naming budget:** 100–200 votes per topic usually show the same leading names as 500.
 - **Cost:** the full-corpus classification dominates. In the tutorial, 26,263 calls of about 1,600 prompt tokens cost $107 with GPT-4o. `--plan` estimates yours from your codebook and document lengths.
 - `examples/sample-reviews.csv` has 40 synthetic rows to show the format; it is too small for real discovery.
@@ -124,6 +135,7 @@ Keep the commit, dependencies, config, seeds, embedding revision, stopwords, eve
 ## Maintainer checks
 
 ```bash
+python -m pip install ".[dev]"
 python -m pytest dtm_pipeline/tests -q
 node --test tests/*.test.mjs
 node scripts/verify-sources.mjs

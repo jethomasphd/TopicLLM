@@ -2,11 +2,12 @@
 
 This folder is the published website (https://topicllm.dev), plus the tutorial's public data and evidence.
 
-For a first visit, start at the [home page](https://topicllm.dev/) and [worked example](https://topicllm.dev/tutorial/). The [software paper](https://topicllm.dev/paper/) is the current methods reference, replacing the earlier methods draft. The research page introduces that paper and then presents the unchanged dissertation and two original studies. Older protected files remain archival sources, not current implementation instructions.
+The [homepage](https://topicllm.dev/) introduces the research question and the fork, CSV and agent workflow. The [worked tutorial](https://topicllm.dev/tutorial/) demonstrates the method on a public archive. The [software paper](https://topicllm.dev/paper/) is the current methods reference. The research page preserves the dissertation and its two original studies.
 
 | Path | What it is |
 |---|---|
-| `index.html`, `tutorial/`, `use/`, `research/`, `paper/`, `privacy/`, `studies/` | Pages. The shared navigation is stamped in by `scripts/site_shell.py` |
+| `index.html`, `home.css`, `js/home.js` | Researcher homepage, Study 1 Table 3 chart and agent handoff |
+| `tutorial/`, `use/`, `research/`, `paper/`, `privacy/`, `studies/` | Interior pages. Their shared navigation is stamped in by `scripts/site_shell.py` |
 | `style.css`, `guide.css`, `source-reader.css` | One site stylesheet, the Ask panel and the dissertation chapter reader |
 | `js/site.js`, `js/lab.js`, `js/guide.js` | Shared behavior, the tutorial's live lab, and the Ask guide |
 | `assets/figures/` | The figures used by the site, the paper and the README (`scripts/build-figures.py`) |

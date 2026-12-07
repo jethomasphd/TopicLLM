@@ -1,23 +1,28 @@
 <p align="center"><img src="docs/assets/topicllm-mark.svg" width="64" alt=""></p>
 <h1 align="center">TopicLLM</h1>
-<p align="center"><b>From a collection of texts to themes you can explain and measure.</b><br>Open-source Python software. Human interpretation. An executable protocol for coding agents.</p>
-<p align="center"><a href="https://topicllm.dev/tutorial/">Explore the tutorial</a> · <a href="https://topicllm.dev/paper/">Read the software paper</a> · <a href="https://topicllm.dev/use/">Use your own data</a> · <a href="https://github.com/jethomasphd/TopicLLM/releases">Download a release</a></p>
+<p align="center"><b>Which themes appear in your texts, and how often?</b></p>
+<p align="center"><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork TopicLLM</a> · <a href="https://topicllm.dev/use/">Use your own data</a> · <a href="https://topicllm.dev/tutorial/">Try the browser tutorial</a> · <a href="https://topicllm.dev/research/">Read the original research</a></p>
 
-TopicLLM helps researchers answer two connected questions: **What is this collection of texts about? How often do those themes appear?** It combines transformer-based topic modeling, repeated large language model (LLM) naming, human-defined coding rules and a check against independent human coding in one documented workflow.
+TopicLLM is open-source Python software for descriptive content analysis. It groups similar texts so you can read examples and define what counts as a theme. Two researchers code a sample independently, then compare their agreed labels with the classifier's choices. That check tells you whether to use the classifier to count themes across the collection.
 
-Bring a research question and a CSV of short texts, such as social media posts or open-ended survey responses. The software produces candidate topics, proposed names, review materials, classification checks and theme-share tables. **You define the themes and decide whether the measurements are trustworthy.** A coding agent can run the maintained Python scripts and organize the evidence; you can also run the commands yourself.
+> **Research pilot.** TopicLLM grew out of Jacob E. Thomas's UT Austin dissertation and its two studies of alcohol-related Twitter posts during COVID-19. Independent validation is still needed. [Research library](https://topicllm.dev/research/) · [Replication reports](https://github.com/jethomasphd/TopicLLM/issues)
 
-> **Status: pilot software.** Developed through Jacob E. Thomas's dissertation research at The University of Texas at Austin; not independently validated. The included example is a methodological teaching walkthrough. [Feedback and replication reports are welcome.](https://github.com/jethomasphd/TopicLLM/issues)
+## Use your own data
 
-## Start here
+1. [Fork TopicLLM](https://github.com/jethomasphd/TopicLLM/fork), clone your fork and open that local folder in your coding agent.
+2. Put your CSV in the local `private/` folder (create it if needed). Git ignores that folder. One row is one document. A text column is enough to get started.
+3. Give the agent the instruction below, replacing the question, file name and column name.
 
-| If you want to… | Start with… |
-|---|---|
-| Understand the idea and try it without installing anything | The [interactive tutorial](https://topicllm.dev/tutorial/): follow an example, name a topic and code five posts |
-| Understand the methodology and its implementation | The [software paper](https://topicllm.dev/paper/), the current methods reference |
-| Run an analysis on your own texts | The [setup guide](https://topicllm.dev/use/), then [REPRODUCE.md](REPRODUCE.md) for stage-by-stage commands |
-| Ask a coding agent to help | Fork this repository and give the agent [AGENTS.md](AGENTS.md) and [REPRODUCE.md](REPRODUCE.md) |
-| Read the research that informed the software | The unchanged dissertation and two studies in the [research library](https://topicllm.dev/research/) |
+```text
+Read AGENTS.md and REPRODUCE.md. My research question is QUESTION.
+My CSV is private/FILE.csv and its text column is TEXT_COLUMN.
+Set up TopicLLM, run the offline quickcheck and prepare a plan for my data.
+Show me the record count, what would be sent to OpenAI, and the estimated cost.
+Wait for my budget before paid calls. Stop for human review of the topics,
+codebook, independent coding and classifier. Keep my data and outputs out of Git.
+```
+
+The files are read locally. When you approve OpenAI calls, naming sends topic words and your description of the collection. LLM classification sends each text it classifies with the approved codebook. The [setup guide](https://topicllm.dev/use/) and [stage commands](REPRODUCE.md) also support running the analysis yourself.
 
 ## What you are looking at
 
@@ -31,36 +36,27 @@ A **topic** groups texts with similar language. A **theme** is a meaning researc
 
 ## Try the free, offline check
 
-Clone the repository below, or clone your own fork. Use Python 3.11 or newer.
+From the root of your local clone, use Python 3.11 or newer. Choose the block for your shell.
 
 ```bash
-git clone https://github.com/jethomasphd/TopicLLM
-cd TopicLLM
-python -m venv .venv
-# Activate on macOS/Linux: source .venv/bin/activate
-# Activate in Windows PowerShell: .venv\Scripts\Activate.ps1
-python -m pip install ".[dev]"
+# macOS / Linux
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+topicllm --profile quickcheck --output-dir runs/quickcheck
+```
+
+```powershell
+# Windows PowerShell
+py -3 -m venv .venv
+$env:PATH = (Resolve-Path .venv\Scripts).Path + ';' + $env:PATH
+python -m pip install .
 topicllm --profile quickcheck --output-dir runs/quickcheck
 ```
 
 This checks the bundled 34,416-post archive and its recorded hashes. It makes no API calls and does not rerun the model or validate the science. To install without a checkout, download the wheel from a [tagged release](https://github.com/jethomasphd/TopicLLM/releases); see the [package guide](dtm_pipeline/README.md).
 
-Topic discovery needs the ML extra (`python -m pip install ".[ml]"`) and runs locally without API charges. Naming and classification call OpenAI and require an explicit `--budget-usd`. For your own data, start from [`examples/your-data-config.json`](examples/your-data-config.json) and run `topicllm --profile research --config my-config.json --stages all --plan` to see counts and a rough cost before execution.
-
-## Work with a coding agent
-
-Open your fork in a coding-agent environment and give it this starting instruction, replacing the file path and column name:
-
-```text
-Read AGENTS.md and REPRODUCE.md. Run the free quickcheck.
-Use my CSV at PATH/TO/FILE.csv; the text column is TEXT_COLUMN.
-Help me specify the research question and analysis settings, then show me
-the execution plan and cost before making any paid calls.
-Run the maintained Python scripts and keep every output. Do not invent results.
-Stop for human review of the topics, codebook, independent coding and classifier.
-```
-
-The agent executes the workflow; researchers supply the interpretation, independent coding and acceptance decisions. Your own corpus runs in your environment. The public website provides a bounded learning experience using the Trump example.
+Topic discovery needs the ML extra (`python -m pip install ".[ml]"`) and runs locally. To prepare your own analysis, copy [`examples/your-data-config.json`](examples/your-data-config.json), set its file path and text column, then follow [Part B of the run guide](REPRODUCE.md#part-b--your-own-text). A plan makes no model calls.
 
 ## The five steps
 

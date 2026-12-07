@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy and limits — TopicLLM</title>
-<meta name="description" content="What leaves your browser when you use the TopicLLM site, and the limits on live model calls.">
+<meta name="description" content="What the TopicLLM website and Python workflow send to OpenAI, and the limits on live tutorial calls.">
 <!--shell-head--><link rel="icon" href="../assets/topicllm-mark.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"><link rel="stylesheet" href="../style.css"><script>document.documentElement.classList.remove('no-js')</script><script type="module" src="../js/site.js"></script><link rel="stylesheet" href="../guide.css"><script type="module" src="../js/guide.js"></script><!--/shell-head-->
 </head>
 <body>
 <!--shell-bar--><a class="skip" href="#main">Skip to content</a><header class="bar"><div class="bar-in"><a class="brand" href="../" aria-label="TopicLLM home"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="../assets/topicllm-mark.svg#mark"/></svg>TopicLLM</a><nav id="site-nav" aria-label="Main"><a href="../tutorial/">Tutorial</a><a href="../use/">Use it</a><a href="../research/">Research</a><a href="../paper/">Paper</a></nav><button class="ask" type="button" data-ask aria-haspopup="dialog">Ask</button><a class="gh" href="https://github.com/jethomasphd/TopicLLM" aria-label="TopicLLM on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a><button class="menu" type="button" aria-controls="site-nav" aria-expanded="false" data-menu>Menu</button></div></header><!--/shell-bar-->
 <main id="main" class="read page">
-  <h1>What leaves your browser.</h1>
-  <p class="lede">Very little. The tutorial uses public posts. Your own research data never belongs on this site; run it in your own environment.</p>
+  <h1>Where your data goes</h1>
+  <p class="lede">The website uses a public archive for the tutorial. To analyze your own CSV, run the Python workflow from your local copy of the repository.</p>
+
+  <h2 id="your-data">Your own research data</h2>
+  <p>The Python workflow reads the CSV locally. The install check, planning and topic discovery make no LLM calls. When you approve paid naming, OpenAI receives the topic's top words and the domain description from your configuration. For LLM classification, OpenAI receives the full text of each document it classifies and the approved codebook, including any examples in it. Check that these transfers fit your study's data permissions before authorizing them.</p>
+  <p>The local <code>private/</code> and <code>runs/</code> folders are ignored by Git. If you give a coding agent access to those files, its own data-handling settings also apply.</p>
 
   <h2>The tutorial and the lab</h2>
   <p>Charts and data load as public files. In the lab, what you type (your topic name, your theme choices) stays in the page. When you ask the live model, only the ID of a recorded topic or an archived public post is sent to the site's server, which looks up the public text and sends it to OpenAI with the frozen codebook. The server doesn't accept arbitrary text or custom prompts.</p>

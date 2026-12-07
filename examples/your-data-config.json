@@ -1,7 +1,6 @@
 {
   "input_csv": "examples/sample-reviews.csv",
   "text_column": "text",
-  "id_column": "id",
   "stopwords_file": null,
   "output_dir": "runs/your-data",
   "discovery_window": null,

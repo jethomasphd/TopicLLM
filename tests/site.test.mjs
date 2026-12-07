@@ -19,8 +19,6 @@ test('the tutorial, paper and README carry the same headline numbers', async () 
     const text = await read(file);
     for (const value of expected) assert.ok(text.includes(value), `${file} should state ${value}`);
   }
-  const home = await read('docs/index.html');
-  assert.match(home, /16%.*40%/s, 'home page states the residual comparison');
   assert.equal(pct(head.human_residual_share), '16%');
   assert.equal(pct(head.classifier_residual_share), '40%');
 });
@@ -36,13 +34,28 @@ test('classifier shares are always labelled as an unvalidated teaching demonstra
   assert.equal(protocol.tutorial_finding.classifier.gate_passed, false);
 });
 
-test('every page shares one navigation, and no page gates or pops up on arrival', async () => {
+test('the homepage links the agent workflow, paper and published study chart', async () => {
+  const home = await read('docs/index.html');
+  for (const destination of ['#start', 'https://github.com/jethomasphd/TopicLLM/fork', './use/', './paper/', './tutorial/', './research/', './privacy/']) {
+    assert.ok(home.includes(`href="${destination}"`), destination);
+  }
+  assert.match(home, /id="instruction"[^>]*>[^<]*private\/responses\.csv[^<]*AGENTS\.md and REPRODUCE\.md/);
+  const table3 = Object.fromEntries([...home.matchAll(/<option value="([^"]+)" data-shares="([^"]+)"/g)].map(([,theme,shares]) => [theme,shares]));
+  assert.deepEqual(table3, {
+    delivery:'9.1,17.4,11.9', restaurants:'1.9,5.5,1.7', promotions:'6.6,16.5,10.6',
+    sports:'8.2,11.4,8.9', gaming:'1.1,2.0,1.6',
+  });
+  assert.match(home, /<a href="[^"]*Paper1[^"]*\.pdf">Study 1, Table 3<\/a>/);
+});
+
+test('interior pages share one navigation, and no page gates or pops up on arrival', async () => {
   for (const file of pages) {
     const html = await read(file);
+    assert.doesNotMatch(html, /welcome\.js|research companion|data-welcome/i, file);
+    if (file === 'docs/index.html') continue;
     const nav = html.match(/<nav id="site-nav"[^>]*>(.*?)<\/nav>/s);
     assert.ok(nav, `${file} has the shared navigation`);
     assert.deepEqual([...nav[1].matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]), ['Tutorial', 'Use it', 'Research', 'Paper'], file);
-    assert.doesNotMatch(html, /welcome\.js|research companion|data-welcome/i, file);
   }
   assert.doesNotMatch(await read('docs/research/index.html'), /data-ask/, 'the research page stays quiet: no guide');
 });

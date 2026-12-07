@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Use it — TopicLLM</title>
-<meta name="description" content="Run TopicLLM on your own text: install the Python package, hand your coding agent the protocol, and keep the four human decisions for yourself.">
+<title>Use TopicLLM on your own texts</title>
+<meta name="description" content="Fork TopicLLM, add a local CSV of short texts, and give your coding agent a research question. Start with a free check and a cost estimate.">
 <link rel="canonical" href="https://topicllm.dev/use/">
 <!--shell-head--><link rel="icon" href="../assets/topicllm-mark.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&amp;display=swap"><link rel="stylesheet" href="../style.css"><script>document.documentElement.classList.remove('no-js')</script><script type="module" src="../js/site.js"></script><link rel="stylesheet" href="../guide.css"><script type="module" src="../js/guide.js"></script><!--/shell-head-->
 </head>
@@ -13,66 +13,70 @@
 <main id="main">
   <section class="tut-head">
     <div class="wrap">
-      <h1>Run it on your own text.</h1>
-      <p class="lede">This is the path from exploring the example to running your own research project. You need a CSV of texts, a research question and two independent human coding passes to check the classifier.</p>
-      <p class="orientation">Fork the repository to give yourself and your coding agent a working copy of the project, then install its Python package. The commands below also work without an agent. Your corpus stays in your own environment; the website's public lab is for learning the workflow.</p>
-      <p class="note">Start with the <a href="../tutorial/">browser tutorial</a> if the method is new to you. The <a href="../paper/">software paper</a> explains the design; <a href="https://github.com/jethomasphd/TopicLLM/blob/main/REPRODUCE.md">REPRODUCE.md</a> gives the detailed execution steps.</p>
-      <p class="status">Pilot software. Not independently validated. Python 3.11 or newer.</p>
+      <h1>Use TopicLLM on your own texts</h1>
+      <p class="lede">Bring a research question and a CSV of posts, reviews or survey responses. Your agent can run the analysis. You and a second researcher define the themes and check how reliably they can be counted.</p>
+      <p class="note">Python 3.11 or newer. To run the commands yourself, jump to <a href="#install">manual setup</a>.</p>
     </div>
   </section>
 
   <section class="wrap" style="padding-bottom:40px">
     <ol class="numbered">
       <li>
-        <h3>Install and check.</h3>
-        <p class="note">Free, offline, and done in seconds. The check verifies the bundled tutorial data byte for byte; it doesn't judge any science.</p>
-        <pre class="cmd" id="cmd-install"><button class="copy" type="button" data-copy="#cmd-install">Copy</button>git clone https://github.com/jethomasphd/TopicLLM
-cd TopicLLM
-python -m venv .venv
-<span class="c"># macOS/Linux: source .venv/bin/activate   Windows: .venv\Scripts\Activate.ps1</span>
-python -m pip install ".[dev]"
-topicllm --profile quickcheck --output-dir runs/quickcheck</pre>
-        <p class="small" style="margin-top:12px">Topic discovery needs the machine-learning extra: <code>python -m pip install ".[ml]"</code>. It runs on your computer and makes no paid calls.</p>
+        <h3>Fork the repository</h3>
+        <p><a href="https://github.com/jethomasphd/TopicLLM/fork">Create your fork on GitHub</a>. Clone it to your computer and open the local folder in your coding agent.</p>
       </li>
       <li>
-        <h3>Hand your agent the task.</h3>
-        <p class="note">Paste this into Claude Code, Codex or any coding agent working in your copy of the repository.</p>
-        <pre class="cmd" id="cmd-agent"><button class="copy" type="button" data-copy="#cmd-agent">Copy</button>Read AGENTS.md and REPRODUCE.md in this repository.
-Run the free quickcheck, then show me the plan and its estimated cost before any paid step.
-Use my data at PATH/TO/FILE.csv; the text is in the column named TEXT_COLUMN.
-Run the maintained scripts and keep every output. Never invent results.
-Stop and ask me at each human step: topics, codebook, human coding, accepting the classifier.</pre>
+        <h3>Add your CSV locally</h3>
+        <p>Create a <code>private/</code> folder inside the clone and place your CSV there. Git ignores this folder. Use one row per document and give the text column a name, such as <code>response</code>.</p>
       </li>
       <li>
-        <h3>Do what only you can do.</h3>
-        <ul class="only-you">
-          <li><b>Read the posts</b> behind the clusters before accepting a topic solution.</li>
-          <li><b>Write and approve the codebook</b> with a second researcher: definitions, inclusions, exclusions, and a rule for posts that fit several themes.</li>
-          <li><b>Have two people code a random sample</b> separately, without seeing the model's answers, then resolve their differences.</li>
-          <li><b>Accept or reject the classifier</b> after reading its errors. Passing the 85% target is necessary, not sufficient.</li>
-        </ul>
+        <h3>Give your agent the question</h3>
+        <p>Replace the question, file name and text column in this instruction.</p>
+        <pre class="cmd" id="cmd-agent"><button class="copy" type="button" data-copy="#cmd-agent">Copy</button>Read AGENTS.md and REPRODUCE.md. My research question is QUESTION.
+My CSV is private/FILE.csv and its text column is TEXT_COLUMN.
+Set up TopicLLM, run the offline quickcheck and prepare a plan for my data.
+Show me the record count, what would be sent to OpenAI, and the estimated cost.
+Wait for my budget before paid calls. Stop for human review of the topics,
+codebook, independent coding and classifier. Keep my data and outputs out of Git.</pre>
+        <p class="small">Your CSV is read locally. Paid naming sends topic words and your description of the collection to OpenAI. LLM classification sends each text it classifies with the approved codebook. <a href="../privacy/#your-data">Where your data goes</a></p>
       </li>
     </ol>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <h2>Manual setup</h2>
+      <p>Open a terminal in the root of your clone. Choose the block for your shell. Installing dependencies needs internet access. The quickcheck runs offline and checks the bundled archive.</p>
+      <h3>macOS or Linux</h3>
+      <pre class="cmd" id="cmd-install-posix"><button class="copy" type="button" data-copy="#cmd-install-posix">Copy</button>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+topicllm --profile quickcheck --output-dir runs/quickcheck</pre>
+      <h3>Windows PowerShell</h3>
+      <pre class="cmd" id="cmd-install-windows"><button class="copy" type="button" data-copy="#cmd-install-windows">Copy</button>py -3 -m venv .venv
+$env:PATH = (Resolve-Path .venv\Scripts).Path + ';' + $env:PATH
+python -m pip install .
+topicllm --profile quickcheck --output-dir runs/quickcheck</pre>
+      <p class="small">Before topic discovery, install the machine-learning dependencies in the same shell with <code>python -m pip install ".[ml]"</code>.</p>
+    </div>
   </section>
 
   <section class="section" id="your-data">
     <div class="wrap">
       <h2>Your data, in one CSV.</h2>
       <div style="max-width:66ch">
-        <p>One row per document. You need a text column and an ID column; dates are optional unless you want separate discovery and measurement periods, as the tutorial does.</p>
+        <p>A text column is enough to plan your analysis. Use a stable ID if your source provides one.</p>
         <table class="plain">
           <thead><tr><th>Column</th><th>Required</th><th>What it holds</th></tr></thead>
           <tbody>
             <tr><td><code>text</code> (any name)</td><td>Yes</td><td>The document. Name it in your config with <code>"text_column"</code>.</td></tr>
-            <tr><td><code>id</code> (any name)</td><td>Recommended</td><td>A stable, unique identifier. Set <code>"id_column"</code>.</td></tr>
+            <tr><td>ID (any name)</td><td>Optional</td><td>For a column named <code>id</code>, add <code>"id_column": "id"</code> to the config. A <code>post_id</code> column is recognized automatically. Otherwise the starter uses row positions. Keep the original file and its order fixed.</td></tr>
             <tr><td><code>date</code></td><td>Only for time windows</td><td><code>YYYY-MM-DD</code>, used by <code>"discovery_window"</code> and <code>"target_window"</code>.</td></tr>
           </tbody>
         </table>
-        <p style="margin-top:24px">Start from the example configuration, point it at your file, and ask for a plan. The plan counts records and paid calls and gives a rough cost before anything runs.</p>
-        <pre class="cmd" id="cmd-plan"><button class="copy" type="button" data-copy="#cmd-plan">Copy</button>cp examples/your-data-config.json my-config.json
-<span class="c"># edit input_csv, text_column, id_column, domain_context</span>
-topicllm --profile research --config my-config.json --stages all --plan</pre>
-        <p class="small" style="margin-top:12px">Set your own stopwords with <code>"stopwords_file"</code>; the default list was written for Twitter. Paid steps refuse to run without an explicit <code>--budget-usd</code>, and keys stay in your environment, never in the config.</p>
+        <p style="margin-top:24px">Copy <a href="https://github.com/jethomasphd/TopicLLM/blob/main/examples/your-data-config.json"><code>examples/your-data-config.json</code></a> to <code>my-config.json</code> in the repository root. Set <code>input_csv</code> to your local CSV, <code>text_column</code> to its text header, and <code>domain_context</code> to a short description of your collection. Choose a fresh <code>output_dir</code> under <code>runs/</code>. In the same terminal, run the free plan.</p>
+        <pre class="cmd" id="cmd-plan"><button class="copy" type="button" data-copy="#cmd-plan">Copy</button>topicllm --profile research --config my-config.json --stages all --plan</pre>
+        <p>Check the record count, planned calls and estimated cost. Follow the <a href="https://github.com/jethomasphd/TopicLLM/blob/main/REPRODUCE.md">stage-by-stage instructions</a> to run discovery, review topics, write a codebook and test the classifier. Paid steps require a budget. Keep your API key in the shell environment.</p>
       </div>
     </div>
   </section>

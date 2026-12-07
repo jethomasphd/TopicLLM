@@ -12,11 +12,11 @@ Edit the sources, then rebuild; never hand-edit generated output.
 | `docs/data/trump/campaign/human_sample_prevalence.json` | `python scripts/estimate-human-sample-prevalence.py` | aggregate confusion counts and classifier counts |
 | `docs/data/trump/campaign/selection_rule_retrospective.json` | `python scripts/apply-selection-rule.py` | `all_iteration_results.json` |
 | `docs/data/trump/tutorial.json` and the tutorial's topic table | `python scripts/build-tutorial.py` | recorded run, codebook, theme map |
-| Shared head, navigation and footer on every page | `python scripts/site_shell.py` | `<!--shell-*-->` markers in each page |
+| Shared head, navigation and footer on interior pages | `python scripts/site_shell.py` | `<!--shell-*-->` markers in each interior page |
 | `docs/preprints/TopicLLM_Software_Paper_2026-11-23.pdf` | `python scripts/render-methods.py` (needs `.[docs]`) | `docs/paper/index.html` and the figures |
 | `worker/guide-sources.json` | `python scripts/build-guide.py` (needs `.[docs]`) | `docs/guide/knowledge.md`, the maintained docs and pages, and dissertation page text |
 
-Pages are plain HTML in `docs/` (`index.html`, `tutorial/`, `use/`, `research/`, `paper/`, `privacy/`, `studies/1–2/`), styled by one stylesheet, `docs/style.css`. Shared behavior is in `docs/js/site.js`, the live lab in `docs/js/lab.js`, and the Ask panel in `docs/js/guide.js` with `docs/guide.css`. Amber means only "failed" or "a person decided." Keep the site, paper and README on the same numbers and the same figures.
+The homepage is maintained directly in `docs/index.html`, with `docs/home.css` and `docs/js/home.js`. Its chart uses the three period shares from Study 1, Table 3. Interior pages use `docs/style.css` and the shared shell. Shared behavior is in `docs/js/site.js`, the live lab in `docs/js/lab.js`, and the Ask panel in `docs/js/guide.js` with `docs/guide.css`. Keep research figures consistent with their cited sources.
 
 
 ## Conversational guide
