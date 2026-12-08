@@ -6,29 +6,101 @@
   <link rel="canonical" href="https://topicllm.dev/">
   <link rel="icon" href="./assets/topicllm-mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TopicLLM · How common is a theme?">
-  <meta property="og:description" content="Find and measure themes in short texts. Your coding agent runs the software. Researchers define the themes and check the counts.">
+  <meta property="og:title" content="TopicLLM · 10,000 posts. What keeps coming up?">
+  <meta property="og:description" content="Discover themes in short texts with machine learning. Researchers define what counts and test the AI’s labels before reporting how common a theme is.">
   <meta property="og:url" content="https://topicllm.dev/">
-  <title>TopicLLM · How common is a theme?</title>
-  <meta name="description" content="Find and measure themes in short texts. Your coding agent runs TopicLLM. Researchers define the themes and check the counts.">
+  <title>TopicLLM · 10,000 posts. What keeps coming up?</title>
+  <meta name="description" content="Explore how TopicLLM groups short texts, keeps researchers in charge of interpretation, and checks AI labels against independent human coding.">
   <link rel="stylesheet" href="./home.css">
+  <link rel="stylesheet" href="./vignette.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast"><div class="wrap">
     <a class="brand" href="./"><img src="./assets/topicllm-mark.svg" width="31" height="31" alt="">TopicLLM</a>
-    <nav aria-label="Project"><a class="pilot" href="./paper/#limits">Research pilot</a><a href="https://github.com/jethomasphd/TopicLLM">GitHub</a></nav>
+    <nav aria-label="Project"><a href="./paper/">Paper</a><a href="./research/">Research</a><a href="https://github.com/jethomasphd/TopicLLM">GitHub</a></nav>
   </div></header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hook">
-      <div>
-        <h1 id="hook">You’ve spotted a theme. <em>How common is&nbsp;it?</em></h1>
-        <p class="lead">Give your coding agent a CSV of short texts. It runs TopicLLM to group similar responses. You define the themes. Two researchers label a sample independently so you can test the model before trusting its counts.</p>
-        <a class="start-link" href="#start">Use it on your texts <span aria-hidden="true">↓</span></a>
+      <div class="hero-copy">
+        <p class="context-label">Open-source text analysis for researchers</p>
+        <h1 id="hook">10,000 posts.<br><em>What keeps coming&nbsp;up?</em></h1>
+        <p class="lead">Imagine your city proposes a bus schedule change. You could spend weeks reading the replies. An AI summary might say “better service.” Did riders ask for shorter waits, or a way home after a late shift?</p>
+        <p class="answer">TopicLLM finds related posts. <strong>You decide what counts as a theme.</strong> Your coding agent runs the analysis. Your team checks the AI’s labels against human readers before reporting how common each theme is.</p>
+        <div class="hero-actions"><a class="start-link" href="./tutorial/">Try the worked tutorial <span aria-hidden="true">→</span></a><a href="./use/">Start with your data</a></div>
+      </div>
+      <section class="vignette" data-vignette aria-labelledby="vignette-title">
+        <p class="vin-eyebrow">Fictional public comments</p>
+        <h2 id="vignette-title">Should Route 8 end service earlier?</h2>
+        <fieldset class="vin-example">
+          <legend class="vin-sr">Explore the three steps of the Route 8 example</legend>
+          <div class="vin-choices">
+            <input type="radio" name="vignette-stage" id="vin-posts" value="posts" checked>
+            <label for="vin-posts">Posts</label>
+            <input type="radio" name="vignette-stage" id="vin-topic" value="topic">
+            <label for="vin-topic">Topic</label>
+            <input type="radio" name="vignette-stage" id="vin-theme" value="theme">
+            <label for="vin-theme">Theme</label>
+          </div>
+          <div class="vin-pages">
+            <section class="vin-page" data-vin-panel="posts" aria-label="Original posts">
+              <ul class="vin-posts">
+                <li><q>I finish work at 11 p.m. How will I get home if the last bus leaves at ten?</q></li>
+                <li><q>I take Route 8 to my overnight shift at the hospital.</q></li>
+                <li><q>Could buses run more often on Saturdays?</q></li>
+                <li><q>Will the fare go up?</q></li>
+              </ul>
+            </section>
+            <section class="vin-page" data-vin-panel="topic" aria-labelledby="vin-topic-title">
+              <p class="vin-note">A possible grouping</p>
+              <h3 id="vin-topic-title">Bus schedules</h3>
+              <p class="vin-copy">These riders all mention timing.</p>
+              <ul class="vin-cluster">
+                <li><q>the last bus leaves at ten</q></li>
+                <li><q>my overnight shift</q></li>
+                <li><q>more often on Saturdays</q></li>
+              </ul>
+              <p class="vin-aside">The fourth rider asks about the fare.</p>
+            </section>
+            <section class="vin-page" data-vin-panel="theme" aria-labelledby="vin-theme-title">
+              <p class="vin-note">A rule written by researchers</p>
+              <h3 id="vin-theme-title">Night-shift travel</h3>
+              <p class="vin-copy">Include a post when it connects a bus journey to getting to or from work at night.</p>
+              <dl class="vin-boundary">
+                <div><dt>Include</dt><dd><q>I take Route 8 to my overnight shift at the hospital.</q></dd></div>
+                <div><dt>Exclude</dt><dd><q>Could buses run more often on Saturdays?</q> This asks about frequency alone.</dd></div>
+              </dl>
+            </section>
+          </div>
+        </fieldset>
+        <div class="vin-action" hidden><button type="button" data-vin-next>See the candidate topic <span aria-hidden="true">→</span></button></div>
+        <span class="vin-sr" role="status" data-vin-status></span>
+      </section>
+    </section>
+
+    <section class="model" aria-labelledby="model-heading"><div class="wrap">
+      <div class="section-intro">
+        <h2 id="model-heading">Who decides what counts?</h2>
+        <p>A topic is a group of texts that use similar language. A theme is an idea you can define well enough for someone else to recognize. You might ask which barriers patients describe in survey answers, or how often renters mention repairs in public comments.</p>
+      </div>
+      <figure class="model-figure">
+        <picture>
+          <source media="(max-width: 1000px)" srcset="./assets/figures/pipeline-narrow.svg">
+          <img src="./assets/figures/pipeline.svg" width="960" height="196" alt="Discover, name, define, check, report. The model groups texts and proposes names. Researchers choose the topics, define the themes and check the classifier against two independent readers before reporting theme shares.">
+        </picture>
+      </figure>
+    </div></section>
+
+    <section class="evidence wrap" aria-labelledby="evidence-heading">
+      <div class="evidence-copy">
+        <p class="context-label">The research behind TopicLLM</p>
+        <h2 id="evidence-heading">What did alcohol brands talk about when the pandemic began?</h2>
+        <p>The method grew out of Jacob E. Thomas’s doctoral research at UT Austin. In the first study, researchers examined 5,872 Twitter posts from 11 alcohol companies to see how their messages changed around the start of COVID-19.</p>
+        <p>Posts about alcohol delivery and drinking in isolation went from <strong>9.1%</strong> of brand posts before the early pandemic response to <strong>17.4%</strong> during it. Choose a theme to see how its share changed across all three periods.</p>
+        <a href="./studies/1/">Read the original dissertation chapter <span aria-hidden="true">→</span></a>
       </div>
       <figure class="chart" aria-labelledby="chart-title">
-        <a class="source" href="./studies/1/">From the dissertation · Study 1</a>
-        <h2 class="chart-title" id="chart-title">How did alcohol brands’ posts change during COVID-19?</h2>
+        <h3 class="chart-title" id="chart-title">What share of brand posts used this theme?</h3>
         <div class="theme-select"><label for="theme">Theme</label><select id="theme" disabled>
           <option value="delivery" data-shares="9.1,17.4,11.9">Delivery and isolation drinking</option>
           <option value="restaurants" data-shares="1.9,5.5,1.7">Restaurant support</option>
@@ -47,20 +119,16 @@
         </div>
         <div class="periods" aria-hidden="true"><div><span>Jan 2019–</span>Jan 2020</div><div><span>Mar–May</span>2020</div><div><span>Jun 2020–</span>Jul 2021</div></div>
         <p class="sr" id="chart-reading" aria-live="polite">Alcohol delivery and isolation drinking. January 2019 to January 2020, 9.1%. March to May 2020, 17.4%. June 2020 to July 2021, 11.9%.</p>
-        <figcaption class="chart-foot">5,872 posts from 11 alcohol companies. <a href="./preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf">Study 1, Table 3</a></figcaption>
+        <figcaption class="chart-foot">Each bar counts posts with the selected theme as a share of all sampled brand posts in that period. <a href="./preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf#page=13">Study 1, Table 3</a></figcaption>
       </figure>
     </section>
-    <section class="fit" aria-labelledby="fit-heading"><div class="wrap fit-in">
-      <h2 id="fit-heading">What can you study?</h2>
-      <div class="question"><h3>Survey responses</h3><p>Which barriers to attending appointments do patients describe?</p></div>
-      <div class="question"><h3>Public comments</h3><p>What share of comments on a street redesign focus on pedestrian safety?</p></div>
-      <div class="question"><h3>Social media</h3><p>Do themes from a campaign keep appearing after the candidate takes office?</p></div>
-    </div></section>
     <section class="setup wrap" id="start" aria-labelledby="setup-heading">
       <h2 id="setup-heading">Run it with your coding agent</h2>
       <ol class="steps" role="list">
-        <li><div><h3><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork the repository</a></h3><p>Open a local copy of your fork in your coding agent.</p></div></li>
-        <li><div><h3>Add your texts</h3><p>Save your CSV as <code>private/responses.csv</code> in your local copy, one text per row. Git ignores this folder.</p></div></li>
+        <li><div><h3><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork the repository</a></h3><p>Make your own copy of TopicLLM on GitHub. Clone it and open the local folder in your coding agent.</p></div></li>
+        <li><div><h3>Add your texts</h3><p>Save one text per row in <code>private/responses.csv</code>. Git ignores the <code>private/</code> folder.</p><pre class="csv-sample" aria-label="Example CSV with a text column"><code>text
+"Will the fare go up?"
+"Could buses run more often on Saturdays?"</code></pre></div></li>
         <li><div><h3>Give your agent the task</h3><p>Paste the instruction into your agent to start with the free check.</p>
           <div class="copy-line"><button class="copy" id="copy" type="button" hidden>Copy instruction</button><span class="feedback" role="status" id="feedback"></span></div>
           <details id="prompt-details"><summary>Read the instruction</summary><p id="instruction">Run TopicLLM on private/responses.csv. Follow AGENTS.md and REPRODUCE.md. Ask about my research question and text column. Run the free check. Show me the plan, estimated cost, and what data would go to the model provider. Get my approval before paid calls. Run the scripts and pause at each human review.</p></details>
@@ -69,15 +137,16 @@
     </section>
     <section class="method" aria-labelledby="method-heading">
       <div class="wrap">
-        <h2 id="method-heading">How do you get from a cluster to a count?</h2>
+        <h2 id="method-heading">What makes a count worth reporting?</h2>
         <div>
-          <p>BERTopic groups texts with similar meanings. A language model proposes names for each cluster. Researchers read the original texts and write a codebook defining what belongs in each theme. Two researchers independently code a sample reserved for testing, then resolve disagreements. Comparing the classifier’s labels with theirs shows which themes it misses and helps the team decide whether to use it to count the rest.</p>
+          <p>BERTopic groups similar texts. A language model proposes names, and researchers turn those suggestions into a codebook. Two researchers independently label a sample reserved for testing, then resolve disagreements. Comparing the classifier with their decisions shows which themes it misses. Your team decides whether the counts hold up.</p>
           <a href="./paper/">Read the methodology paper <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap"><p>The method grew out of two studies in Jacob E. Thomas’s <a href="./research/">UT Austin dissertation</a>.</p><nav aria-label="Further reading"><a href="./use/">Setup guide</a><a href="./privacy/">Privacy</a><a href="./tutorial/">Worked tutorial</a></nav></div></footer>
+  <footer><div class="wrap"><p>TopicLLM is research pilot software. <a href="./paper/#limits">Validation and limits</a></p><nav aria-label="Further reading"><a href="./research/">Papers and dissertation</a><a href="./use/">Setup guide</a><a href="./privacy/">Privacy</a></nav></div></footer>
   <script type="module" src="./js/home.js"></script>
+  <script type="module" src="./js/vignette.js"></script>
 </body>
 </html>

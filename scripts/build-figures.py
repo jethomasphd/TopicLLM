@@ -87,14 +87,14 @@ def pct(x: float, digits: int | None = None) -> str:
 # ---------------------------------------------------------------- figures ---
 
 def fig_pipeline() -> str:
-    """Five stages; the two stages where people decide are marked in amber."""
+    """Five stages with human decisions marked in amber."""
     W, H = 960, 196
     stages = [("Discover", "A topic model groups", "similar posts", True),
               ("Name", "An LLM proposes a name", "500 times per topic", False),
               ("Define", "Two people write", "the codebook", True),
               ("Check", "Classifier vs. two", "human coders", True),
               ("Report", "Theme shares with", "their uncertainty", False)]
-    body, bw, gap, top = [], 168, 30, 38
+    body, bw, gap, top = [], 168, 29, 38
     for i, (name, l1, l2, human) in enumerate(stages):
         x = i * (bw + gap) + 2
         body.append(rect(x, top, bw, 112, "bg", rx=10, stroke="amber" if human else "rule"))

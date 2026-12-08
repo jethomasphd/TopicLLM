@@ -34,18 +34,29 @@ test('classifier shares are always labelled as an unvalidated teaching demonstra
   assert.equal(protocol.tutorial_finding.classifier.gate_passed, false);
 });
 
-test('the homepage links the agent workflow, paper and published study chart', async () => {
+test('the homepage opens the workflow, illustrates it and then shows the original study evidence', async () => {
   const home = await read('docs/index.html');
-  for (const destination of ['#start', 'https://github.com/jethomasphd/TopicLLM/fork', './use/', './paper/', './tutorial/', './research/', './privacy/']) {
+  const hero = home.slice(home.indexOf('<h1'), home.indexOf('<picture>'));
+  const primaryAction = [...hero.matchAll(/<a\b[^>]*>/g)].find(([tag]) => /\bstart-link\b/.test(tag));
+  assert.match(primaryAction?.[0] || '', /href="\.\/(?:tutorial|use)\/"/, 'the main action opens the tutorial or setup guide');
+  for (const destination of ['https://github.com/jethomasphd/TopicLLM/fork', './use/', './paper/', './tutorial/', './research/', './privacy/']) {
     assert.ok(home.includes(`href="${destination}"`), destination);
   }
+  const readme = await read('README.md');
+  for (const [html, figures] of [[home, './assets/figures/'], [readme, 'docs/assets/figures/']]) {
+    const workflow = [...html.matchAll(/<picture\b[^>]*>([\s\S]*?)<\/picture>/g)]
+      .find(([, picture]) => picture.includes(`src="${figures}pipeline.svg"`));
+    assert.ok(workflow, 'the shared workflow illustration is present');
+    assert.ok(workflow[1].includes(`srcset="${figures}pipeline-narrow.svg"`), 'a narrow version is available');
+  }
+  assert.ok(home.indexOf('pipeline.svg') < home.indexOf('id="theme"'), 'the workflow precedes the study chart');
   assert.match(home, /id="instruction"[^>]*>[^<]*private\/responses\.csv[^<]*AGENTS\.md and REPRODUCE\.md/);
   const table3 = Object.fromEntries([...home.matchAll(/<option value="([^"]+)" data-shares="([^"]+)"/g)].map(([,theme,shares]) => [theme,shares]));
   assert.deepEqual(table3, {
     delivery:'9.1,17.4,11.9', restaurants:'1.9,5.5,1.7', promotions:'6.6,16.5,10.6',
     sports:'8.2,11.4,8.9', gaming:'1.1,2.0,1.6',
   });
-  assert.match(home, /<a href="[^"]*Paper1[^"]*\.pdf">Study 1, Table 3<\/a>/);
+  assert.match(home, /<a href="[^"]*Paper1[^"]*\.pdf(?:#page=13)?">Study 1, Table 3<\/a>/);
 });
 
 test('interior pages share one navigation, and no page gates or pops up on arrival', async () => {
