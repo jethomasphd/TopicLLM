@@ -6,11 +6,11 @@
   <link rel="canonical" href="https://topicllm.dev/">
   <link rel="icon" href="./assets/topicllm-mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TopicLLM · What did the review summary miss?">
-  <meta property="og:description" content="Follow four hospital reviews to see how a short summary can hide both a helpful practice and a service issue worth investigating.">
+  <meta property="og:title" content="TopicLLM · Find and measure themes in short texts">
+  <meta property="og:description" content="Which experiences keep coming up in thousands of comments? Your coding agent groups related texts. Your research team defines what counts and checks the results.">
   <meta property="og:url" content="https://topicllm.dev/">
-  <title>TopicLLM · What did the review summary miss?</title>
-  <meta name="description" content="Try two theme definitions on four fictional hospital reviews. See how researchers use TopicLLM to uncover service issues and check how often they recur.">
+  <title>TopicLLM · Find and measure themes in short texts</title>
+  <meta name="description" content="Find themes in reviews, survey responses, and social posts. Explore a worked example, then run TopicLLM on your own CSV with a coding agent and two human readers.">
   <link rel="stylesheet" href="./home.css">
   <link rel="stylesheet" href="./vignette.css">
 </head>
@@ -23,17 +23,20 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hook">
       <div class="hero-copy">
-        <p class="context-label">Open-source text analysis for researchers</p>
-        <h1 id="hook">What did the <em>summary&nbsp;miss?</em></h1>
-        <p class="lead">Imagine your hospital has 10,000 Google reviews. You paste them into an AI chat and ask, “What should we improve first?”</p>
-        <div class="ai-example">
-          <p class="reply-label">One possible AI reply</p>
-          <blockquote>“Long waits stand out. Review appointment scheduling and staffing at busy times to see where you could shorten delays.”</blockquote>
+        <p class="context-label">Open-source software for text research</p>
+        <h1 id="hook">10,000 comments. <em>What keeps coming up?</em></h1>
+        <p class="lead">TopicLLM helps you find themes in reviews, survey responses, and social posts, then check how reliably you can count them.</p>
+        <p class="roles">Your coding agent runs the software in your project folder. You and a second researcher decide what counts and check the model’s labels.</p>
+        <div class="hero-actions">
+          <a class="start-link" href="./use/">Start a study with your agent <span aria-hidden="true">→</span></a>
+          <ol class="handoff-path" role="list" aria-label="How to get started"><li>Fork the repo</li><li>Add your CSV</li><li>Give your agent the task</li></ol>
         </div>
-        <p class="summary-gap">That recommendation says nothing about the visitor who followed the signs straight to the staff entrance.</p>
       </div>
       <section class="vignette" data-vignette aria-labelledby="vignette-title">
-        <h2 id="vignette-title">Four fictional Google reviews</h2>
+        <p class="case-label">Hospital example · Four fictional Google reviews</p>
+        <h2 id="vignette-title">What did the summary miss?</h2>
+        <p class="case-question">A hospital asks an AI to read its Google reviews. “What should we improve first?”</p>
+        <blockquote class="case-reply"><span>One possible AI reply</span> “Long waits stand out. Review scheduling and staffing at busy times.”</blockquote>
         <fieldset class="vin-example">
           <legend class="sr">Follow the four reviews from the original words to a topic and a theme</legend>
           <div class="vin-controls">
@@ -55,7 +58,7 @@
             <label for="rule-entrance">Trouble finding the entrance</label>
           </fieldset>
           <div class="vin-instructions">
-            <p class="vin-step" data-step="reviews">Look for a problem the summary missed and a practice one reviewer valued. Follow each letter as the cards move.</p>
+            <p class="vin-step" data-step="reviews">Look for a practice worth keeping and a problem the summary missed. Follow the same four reviews as they move.</p>
             <p class="vin-step" data-step="topic"><strong>3 of 4 describe waiting for care.</strong> A and C waited just as long, yet C valued the nurse’s updates. B sits outside the waiting group and points to another question. Can visitors find the right entrance?</p>
             <p class="vin-step" data-step="theme"><span data-rule="wait"><strong>Waiting without an update.</strong> Count a review when it describes waiting for care and explicitly reports a missing explanation or update.</span><span data-rule="entrance"><strong>Trouble finding the entrance.</strong> Count a review when the writer describes difficulty locating the intended entrance or being directed to the wrong one.</span></p>
           </div>
@@ -99,16 +102,12 @@
         </fieldset>
         <span class="sr" role="status" data-vin-status></span>
       </section>
-      <div class="hero-followup">
-        <p class="answer"><strong>Two people waited two hours. One couldn’t get an update.</strong> The other said the nurse’s updates helped. TopicLLM brings related reviews together so your team can see differences within a topic, investigate experiences outside it, and test which patterns recur.</p>
-        <div class="hero-actions"><a class="start-link" href="./tutorial/"><span>Try the full worked example <span aria-hidden="true">→</span></span><small>Which themes from Donald Trump’s 2016 campaign tweets recur in his first-term posts?</small></a><a href="./use/">Start with your data</a></div>
-      </div>
     </section>
 
     <section class="model" aria-labelledby="model-heading"><div class="wrap">
       <div class="section-intro">
-        <h2 id="model-heading">Which patterns recur across the hospital?</h2>
-        <p>Your coding agent runs the topic model. Researchers read examples from the topics and from reviews left ungrouped. If other visitors describe the same wrong turn, the team can define that pattern in its codebook. Two researchers independently label a held-out sample and resolve disagreements. Once the classifier passes that check, the team can track each theme’s share of eligible reviews before and after a service change.</p>
+        <h2 id="model-heading">From one review to a pattern you can measure</h2>
+        <p>Both two-hour waits belong to the same <strong>topic</strong>, waiting for care. Only one fits the narrower <strong>theme</strong> the team defined, waiting without an update. The other reviewer valued the nurse’s check-ins. The visitor sent to the staff entrance gives the team a different lead to investigate.</p>
       </div>
       <figure class="model-figure">
         <picture>
@@ -116,8 +115,33 @@
           <img src="./assets/figures/pipeline.svg" width="960" height="196" alt="Discover, name, define, check, report. The model groups texts and proposes names. Researchers choose the topics, define the themes and check the classifier against two independent readers before reporting theme shares.">
         </picture>
       </figure>
+      <p class="model-output">Your codebook records the rules. An error report shows where the classifier disagrees with human readers. If it passes and your team accepts it, you get <strong>a count and percentage for each theme.</strong> The hospital could track reports of missed updates before and after a check-in pilot.</p>
+      <a class="worked-link" href="./tutorial/"><strong>Try the full worked example</strong><span>Which themes from Donald Trump’s 2016 campaign tweets recur in his first-term posts?</span><span aria-hidden="true">→</span></a>
     </div></section>
 
+    <section class="setup wrap" id="start" aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Run it with your coding agent</h2>
+      <p class="setup-intro">Explore the examples here. For your own study, give the project to a coding agent, an AI assistant that can read instructions and run scripts in your local folder.</p>
+      <ol class="steps" role="list">
+        <li><div><h3><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork the repository</a></h3><p>Make a copy on GitHub. Give your coding agent the link to your fork and ask it to clone it into an empty project folder. It can read the <a href="https://github.com/jethomasphd/TopicLLM/blob/main/AGENTS.md">agent instructions</a> and <a href="./protocol.json">machine-readable protocol</a> there.</p></div></li>
+        <li><div><h3>Add your texts</h3><p>Save one text per row in <code>private/responses.csv</code>. Git ignores the <code>private/</code> folder.</p><pre class="csv-sample" aria-label="Example CSV with a text column"><code>text
+"I waited two hours. Nobody could tell me when I’d be seen."
+"My appointment started an hour late."</code></pre></div></li>
+        <li><div><h3>Give your agent the task</h3><p>Paste the instruction below. The agent checks the setup for free, then shows a plan and estimated cost for your CSV. It pauses for your approval and research decisions.</p>
+          <div class="copy-line"><button class="copy" id="copy" type="button" hidden>Copy instruction</button><span class="feedback" role="status" id="feedback"></span></div>
+          <details id="prompt-details"><summary>Read the instruction</summary><p id="instruction">Run TopicLLM on private/responses.csv. Follow AGENTS.md and REPRODUCE.md. Ask about my research question and text column. Run the free check. Show me the plan, estimated cost, and what data would go to the model provider. Get my approval before paid calls. Run the scripts and pause at each human review.</p></details>
+        </div></li>
+      </ol>
+    </section>
+    <section class="method" aria-labelledby="method-heading">
+      <div class="wrap">
+        <h2 id="method-heading">What makes a count worth reporting?</h2>
+        <div>
+          <p>BERTopic groups similar texts, and a language model suggests names. To test the classifier, two researchers independently label texts set aside for testing and resolve disagreements. In the campaign tutorial the classifier matched their decisions on 70% of 250 posts, below the 85% agreement target. The paper shows what the researchers could still report from the sample they read themselves.</p>
+          <a href="./paper/">Read the methodology paper <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
     <section class="evidence wrap" aria-labelledby="evidence-heading">
       <div class="evidence-copy">
         <p class="context-label">The research behind TopicLLM</p>
@@ -148,28 +172,6 @@
         <p class="sr" id="chart-reading" aria-live="polite">Alcohol delivery and isolation drinking. January 2019 to January 2020, 9.1%. March to May 2020, 17.4%. June 2020 to July 2021, 11.9%.</p>
         <figcaption class="chart-foot">Each bar counts posts with the selected theme as a share of all sampled brand posts in that period. <a href="./preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf#page=13">Study 1, Table 3</a></figcaption>
       </figure>
-    </section>
-    <section class="setup wrap" id="start" aria-labelledby="setup-heading">
-      <h2 id="setup-heading">Run it with your coding agent</h2>
-      <ol class="steps" role="list">
-        <li><div><h3><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork the repository</a></h3><p>Make your own copy of TopicLLM on GitHub. Clone it and open the local folder in your coding agent.</p></div></li>
-        <li><div><h3>Add your texts</h3><p>Save one text per row in <code>private/responses.csv</code>. Git ignores the <code>private/</code> folder.</p><pre class="csv-sample" aria-label="Example CSV with a text column"><code>text
-"I waited two hours. Nobody could tell me when I’d be seen."
-"My appointment started an hour late."</code></pre></div></li>
-        <li><div><h3>Give your agent the task</h3><p>Paste the instruction into your agent to start with the free check.</p>
-          <div class="copy-line"><button class="copy" id="copy" type="button" hidden>Copy instruction</button><span class="feedback" role="status" id="feedback"></span></div>
-          <details id="prompt-details"><summary>Read the instruction</summary><p id="instruction">Run TopicLLM on private/responses.csv. Follow AGENTS.md and REPRODUCE.md. Ask about my research question and text column. Run the free check. Show me the plan, estimated cost, and what data would go to the model provider. Get my approval before paid calls. Run the scripts and pause at each human review.</p></details>
-        </div></li>
-      </ol>
-    </section>
-    <section class="method" aria-labelledby="method-heading">
-      <div class="wrap">
-        <h2 id="method-heading">What makes a count worth reporting?</h2>
-        <div>
-          <p>Whether you’re studying reviews, survey answers or social posts, BERTopic groups similar texts. A language model proposes names, and researchers turn those suggestions into a codebook. Two researchers independently label a sample reserved for testing, then resolve disagreements. Comparing the classifier with their decisions shows which themes it misses. Your team decides whether the counts hold up.</p>
-          <a href="./paper/">Read the methodology paper <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
     </section>
   </main>
   <footer><div class="wrap"><p>TopicLLM is research pilot software. <a href="./paper/#limits">Validation and limits</a></p><nav aria-label="Further reading"><a href="./research/">Papers and dissertation</a><a href="./use/">Setup guide</a><a href="./privacy/">Privacy</a></nav></div></footer>

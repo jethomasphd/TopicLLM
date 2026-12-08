@@ -34,11 +34,19 @@ test('classifier shares are always labelled as an unvalidated teaching demonstra
   assert.equal(protocol.tutorial_finding.classifier.gate_passed, false);
 });
 
-test('the homepage opens the workflow, illustrates it and then shows the original study evidence', async () => {
+test('a researcher can start a study with their agent before entering the hospital example', async () => {
   const home = await read('docs/index.html');
-  const hero = home.slice(home.indexOf('<h1'), home.indexOf('<picture>'));
-  const primaryAction = [...hero.matchAll(/<a\b[^>]*>/g)].find(([tag]) => /\bstart-link\b/.test(tag));
-  assert.match(primaryAction?.[0] || '', /href="\.\/(?:tutorial|use)\/"/, 'the main action opens the tutorial or setup guide');
+  const heading = home.indexOf('<h1');
+  const vignette = home.indexOf('data-vignette');
+  assert.ok(heading >= 0 && vignette > heading, 'the introduction precedes the example');
+  const intro = home.slice(heading, vignette);
+  const action = intro.match(/<a\b[^>]*\bhref="\.\/use\/"[^>]*>([\s\S]*?)<\/a>/);
+  assert.ok(action, 'the introduction links directly to the study setup guide');
+  assert.match(action[1].replace(/<[^>]*>/g, ''), /Start a study with your agent/i);
+});
+
+test('the homepage connects the example and shared diagram to the tutorial, setup, method and original evidence', async () => {
+  const home = await read('docs/index.html');
   for (const destination of ['https://github.com/jethomasphd/TopicLLM/fork', './use/', './paper/', './tutorial/', './research/', './privacy/']) {
     assert.ok(home.includes(`href="${destination}"`), destination);
   }
@@ -49,8 +57,22 @@ test('the homepage opens the workflow, illustrates it and then shows the origina
     assert.ok(workflow, 'the shared workflow illustration is present');
     assert.ok(workflow[1].includes(`srcset="${figures}pipeline-narrow.svg"`), 'a narrow version is available');
   }
-  assert.ok(home.indexOf('pipeline.svg') < home.indexOf('id="theme"'), 'the workflow precedes the study chart');
-  assert.match(home, /id="instruction"[^>]*>[^<]*private\/responses\.csv[^<]*AGENTS\.md and REPRODUCE\.md/);
+  const diagram = home.indexOf('pipeline.svg');
+  const setup = home.indexOf('id="start"');
+  const method = home.indexOf('id="method-heading"');
+  const evidence = home.indexOf('id="evidence-heading"');
+  assert.ok(home.indexOf('data-vignette') < diagram && diagram < setup && setup < method && method < evidence, 'the example, diagram, setup, methodology and dissertation evidence appear in reading order');
+  assert.match(home.slice(diagram, setup), /<a\b[^>]*\bhref="\.\/tutorial\/"/, 'the diagram leads to the full tutorial');
+  const setupSection = home.slice(setup, home.indexOf('</section>', setup));
+  for (const destination of ['https://github.com/jethomasphd/TopicLLM/blob/main/AGENTS.md', './protocol.json']) {
+    assert.ok(setupSection.includes(`href="${destination}"`), `setup links to ${destination}`);
+  }
+  const instruction = setupSection.match(/id="instruction"[^>]*>([^<]+)</)?.[1] || '';
+  for (const input of ['private/responses.csv', 'AGENTS.md', 'REPRODUCE.md']) {
+    assert.ok(instruction.includes(input), `the copied instruction identifies ${input}`);
+  }
+  assert.match(home.slice(method, evidence), /<a\b[^>]*\bhref="\.\/paper\/"/, 'the methodology points to the software paper');
+  assert.ok(evidence < home.indexOf('id="theme"'), 'the study chart appears with the original evidence');
   const table3 = Object.fromEntries([...home.matchAll(/<option value="([^"]+)" data-shares="([^"]+)"/g)].map(([,theme,shares]) => [theme,shares]));
   assert.deepEqual(table3, {
     delivery:'9.1,17.4,11.9', restaurants:'1.9,5.5,1.7', promotions:'6.6,16.5,10.6',
