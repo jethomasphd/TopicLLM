@@ -1,12 +1,14 @@
 // Native radios and CSS also let readers explore the example without JavaScript.
 for (const example of document.querySelectorAll('[data-vignette]')) {
-  const choices = [...example.querySelectorAll('input[name="vignette-stage"]')];
+  const stages = [...example.querySelectorAll('input[name="vignette-stage"]')];
+  const rules = [...example.querySelectorAll('input[name="vignette-rule"]')];
   const cards = [...example.querySelectorAll('.vin-board > [data-review]')];
   const next = example.querySelector('[data-vin-next]');
   const label = next.querySelector('[data-action-label]');
   const status = example.querySelector('[data-vin-status]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let current = choices.find(choice => choice.checked);
+  let stage;
+  let rule;
   let movement = [];
 
   function stopMovement() {
@@ -19,20 +21,24 @@ for (const example of document.querySelectorAll('[data-vignette]')) {
   }
 
   function select(choice) {
-    if (choice === current) return;
+    const isRule = rules.includes(choice);
+    const previous = isRule ? rule : stage;
+    if (choice === previous) return;
     let before;
     if (!reducedMotion.matches && typeof Element.prototype.animate === 'function') {
       // Native change fires after the radio is checked. Measure the old grid
       // before paint, including any movement still in progress on a fast click.
-      current.checked = true;
+      previous.checked = true;
       before = positions();
     }
 
     stopMovement();
     choice.checked = true;
-    current = choice;
-    label.textContent = choice.dataset.action;
-    status.textContent = choice.dataset.announcement;
+    if (isRule) rule = choice;
+    else stage = choice;
+    label.textContent = stage.dataset.action;
+    const announced = stage.value === 'theme' && rule ? rule : stage;
+    status.textContent = announced.dataset.announcement;
 
     if (!before) return;
     const after = positions();
@@ -52,13 +58,14 @@ for (const example of document.querySelectorAll('[data-vignette]')) {
     });
   }
 
-  for (const choice of choices) choice.addEventListener('change', () => select(choice));
-  next.addEventListener('click', () => select(choices[(choices.indexOf(current) + 1) % choices.length]));
+  for (const choice of [...stages, ...rules]) choice.addEventListener('change', () => select(choice));
+  next.addEventListener('click', () => select(stages[(stages.indexOf(stage) + 1) % stages.length]));
 
   function syncControls() {
     stopMovement();
-    current = choices.find(choice => choice.checked);
-    label.textContent = current.dataset.action;
+    stage = stages.find(choice => choice.checked);
+    rule = rules.find(choice => choice.checked);
+    label.textContent = stage.dataset.action;
     status.textContent = '';
   }
 

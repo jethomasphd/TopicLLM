@@ -59,20 +59,23 @@ test('the homepage opens the workflow, illustrates it and then shows the origina
   assert.match(home, /<a href="[^"]*Paper1[^"]*\.pdf(?:#page=13)?">Study 1, Table 3<\/a>/);
 });
 
-test('the hospital example retains four original reviews and an explicit decision for each', async () => {
+test('the hospital example applies both human-defined rules to the same original reviews', async () => {
   const home = await read('docs/index.html');
   const board = home.match(/<ul class="vin-board"[^>]*>([\s\S]*?)<\/ul>/)[1];
   const reviews = [...board.matchAll(/<li data-review="([^"]+)">([\s\S]*?)<\/li>/g)];
   const decisions = reviews.map(([, id, card]) => {
     const quote = card.match(/<q>([\s\S]*?)<\/q>/)[1].replace(/<[^>]+>/g, '');
-    const decision = card.match(/class="vin-reason"><b>([^<]+)<\/b>/)[1];
-    return [id, quote, decision];
+    const decisionsByRule = Object.fromEntries(
+      [...card.matchAll(/class="vin-reason" data-rule="([^"]+)"><b>([^<]+)<\/b>/g)]
+        .map(([, rule, decision]) => [rule, decision])
+    );
+    return [id, quote, decisionsByRule];
   });
   assert.deepEqual(decisions, [
-    ['a', 'I waited two hours. Nobody could tell me when I’d be seen.', 'Counts.'],
-    ['b', 'I followed the signs and ended up at the staff entrance.', 'Outside the theme.'],
-    ['c', 'We waited two hours, but our nurse kept us posted. That helped.', 'Outside the theme.'],
-    ['d', 'My appointment started an hour late.', 'Outside the theme.'],
+    ['a', 'I waited two hours. Nobody could tell me when I’d be seen.', {wait:'Counts.', entrance:'Outside the theme.'}],
+    ['b', 'I followed the signs and ended up at the staff entrance.', {wait:'Outside the theme.', entrance:'Counts.'}],
+    ['c', 'We waited two hours, but our nurse kept us posted. That helped.', {wait:'Outside the theme.', entrance:'Outside the theme.'}],
+    ['d', 'My appointment started an hour late.', {wait:'Outside the theme.', entrance:'Outside the theme.'}],
   ]);
   assert.match(home, /1 of these 4 reviews/);
 });

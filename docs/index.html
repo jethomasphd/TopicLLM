@@ -6,11 +6,11 @@
   <link rel="canonical" href="https://topicllm.dev/">
   <link rel="icon" href="./assets/topicllm-mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TopicLLM · Long waits. Did anyone explain?">
-  <meta property="og:description" content="Follow four fictional hospital reviews from a proposed topic to a theme you can define, check and count with TopicLLM.">
+  <meta property="og:title" content="TopicLLM · What did the review summary miss?">
+  <meta property="og:description" content="Follow four hospital reviews to see how a short summary can hide both a helpful practice and a service issue worth investigating.">
   <meta property="og:url" content="https://topicllm.dev/">
-  <title>TopicLLM · Long waits. Did anyone explain?</title>
-  <meta name="description" content="How could a hospital use its Google reviews to improve service? Try a fictional example and see how researchers use TopicLLM to define, check and measure themes in short texts.">
+  <title>TopicLLM · What did the review summary miss?</title>
+  <meta name="description" content="Try two theme definitions on four fictional hospital reviews. See how researchers use TopicLLM to uncover service issues and check how often they recur.">
   <link rel="stylesheet" href="./home.css">
   <link rel="stylesheet" href="./vignette.css">
 </head>
@@ -24,12 +24,13 @@
     <section class="hero wrap" aria-labelledby="hook">
       <div class="hero-copy">
         <p class="context-label">Open-source text analysis for researchers</p>
-        <h1 id="hook">Long waits.<br><em>Did anyone explain?</em></h1>
+        <h1 id="hook">What did the <em>summary&nbsp;miss?</em></h1>
         <p class="lead">Imagine your hospital has 10,000 Google reviews. You paste them into an AI chat and ask, “What should we improve first?”</p>
         <div class="ai-example">
           <p class="reply-label">One possible AI reply</p>
-          <blockquote>“Reviewers mention long waits and praise staff who explain delays. Try giving a wait estimate at check-in and updating it when things change.”</blockquote>
+          <blockquote>“Long waits stand out. Review appointment scheduling and staffing at busy times to see where you could shorten delays.”</blockquote>
         </div>
+        <p class="summary-gap">That recommendation says nothing about the visitor who followed the signs straight to the staff entrance.</p>
       </div>
       <section class="vignette" data-vignette aria-labelledby="vignette-title">
         <h2 id="vignette-title">Four fictional Google reviews</h2>
@@ -39,60 +40,75 @@
             <div class="vin-choices">
               <input type="radio" name="vignette-stage" id="vin-reviews" value="reviews" data-action="Group the reviews" data-announcement="Four original reviews." checked>
               <label for="vin-reviews">Reviews</label>
-              <input type="radio" name="vignette-stage" id="vin-topic" value="topic" data-action="Apply the theme rule" data-announcement="Waiting for care groups reviews A, C and D. Review B concerns directions.">
+              <input type="radio" name="vignette-stage" id="vin-topic" value="topic" data-action="Try two theme rules" data-announcement="Waiting for care groups reviews A, C and D. B falls outside that group and raises a question about entrance signs.">
               <label for="vin-topic">Topic</label>
-              <input type="radio" name="vignette-stage" id="vin-theme" value="theme" data-action="Replay the example" data-announcement="Waiting without an update counts review A. Reviews B, C and D fall outside the rule. One of four reviews counts.">
+              <input type="radio" name="vignette-stage" id="vin-theme" value="theme" data-action="Replay the example" data-announcement="Try two candidate theme definitions on the same four reviews.">
               <label for="vin-theme">Theme</label>
             </div>
             <button type="button" data-vin-next hidden><span data-action-label>Group the reviews</span> <span aria-hidden="true">→</span></button>
           </div>
+          <fieldset class="vin-rules" data-step="theme">
+            <legend>Choose a theme to test</legend>
+            <input type="radio" name="vignette-rule" id="rule-wait" value="wait" data-announcement="Missing wait updates. A counts because an update was explicitly missing. B, C and D fall outside the rule." checked>
+            <label for="rule-wait">Missing wait updates</label>
+            <input type="radio" name="vignette-rule" id="rule-entrance" value="entrance" data-announcement="Trouble finding the entrance. B counts because the signs led to the staff entrance. A, C and D fall outside the rule.">
+            <label for="rule-entrance">Trouble finding the entrance</label>
+          </fieldset>
           <div class="vin-instructions">
-            <p class="vin-step" data-step="reviews">Start with the reviewers’ own words. Follow each letter as the cards move.</p>
-            <p class="vin-step" data-step="topic"><strong>3 of 4 describe waiting for care.</strong> TopicLLM could group these reviews by meaning and suggest a name for the topic.</p>
-            <p class="vin-step" data-step="theme"><strong>Waiting without an update.</strong> The team counts a review when it describes a wait for care and explicitly reports a missing update or explanation.</p>
+            <p class="vin-step" data-step="reviews">Look for a problem the summary missed and a practice one reviewer valued. Follow each letter as the cards move.</p>
+            <p class="vin-step" data-step="topic"><strong>3 of 4 describe waiting for care.</strong> A and C waited just as long, yet C valued the nurse’s updates. B sits outside the waiting group and points to another question. Can visitors find the right entrance?</p>
+            <p class="vin-step" data-step="theme"><span data-rule="wait"><strong>Waiting without an update.</strong> Count a review when it describes waiting for care and explicitly reports a missing explanation or update.</span><span data-rule="entrance"><strong>Trouble finding the entrance.</strong> Count a review when the writer describes difficulty locating the intended entrance or being directed to the wrong one.</span></p>
           </div>
           <ul class="vin-board" role="list" aria-label="Four hospital reviews">
             <li class="vin-lane vin-main" role="presentation" aria-hidden="true"><span data-step="topic">Waiting for care · 3</span><span data-step="theme">Counts · 1</span></li>
-            <li class="vin-lane vin-other" role="presentation" aria-hidden="true"><span data-step="topic">Directions · 1</span><span data-step="theme">Outside the theme · 3</span></li>
+            <li class="vin-lane vin-other" role="presentation" aria-hidden="true"><span data-step="topic">Outside the waiting group · 1</span><span data-step="theme">Outside the theme · 3</span></li>
             <li data-review="a">
               <span class="vin-id" aria-hidden="true">A</span>
               <div><span class="sr">Review A. </span><q>I waited two hours. <span class="vin-evidence">Nobody could tell me when I’d be seen.</span></q>
                 <span class="sr" data-step="topic">Grouped under waiting for care.</span>
-                <span class="vin-reason"><b>Counts.</b> The reviewer explicitly says they couldn’t get an update.</span></div>
+                <span class="vin-reason" data-rule="wait"><b>Counts.</b> The reviewer explicitly says they couldn’t get an update.</span>
+                <span class="vin-reason" data-rule="entrance"><b>Outside the theme.</b> The reviewer describes waiting to be seen.</span></div>
             </li>
             <li data-review="b">
               <span class="vin-id" aria-hidden="true">B</span>
               <div><span class="sr">Review B. </span><q>I followed the signs and ended up at the <span class="vin-evidence">staff entrance.</span></q>
-                <span class="sr" data-step="topic">Grouped under directions.</span>
-                <span class="vin-reason"><b>Outside the theme.</b> This reviewer describes a problem with directions.</span></div>
+                <span class="sr" data-step="topic">Outside the waiting group. A possible issue with entrance signs.</span>
+                <span class="vin-reason" data-rule="wait"><b>Outside the theme.</b> This review concerns directions. Try the entrance rule to follow that lead.</span>
+                <span class="vin-reason" data-rule="entrance"><b>Counts.</b> Following the signs took the visitor to the wrong door.</span></div>
             </li>
             <li data-review="c">
               <span class="vin-id" aria-hidden="true">C</span>
               <div><span class="sr">Review C. </span><q>We waited two hours, but <span class="vin-evidence">our nurse kept us posted.</span> That helped.</q>
                 <span class="sr" data-step="topic">Grouped under waiting for care.</span>
-                <span class="vin-reason"><b>Outside the theme.</b> The nurse gave updates during the wait.</span></div>
+                <span class="vin-reason" data-rule="wait"><b>Outside the theme.</b> The nurse’s updates helped during an equally long wait.</span>
+                <span class="vin-reason" data-rule="entrance"><b>Outside the theme.</b> This is feedback about communication during a wait.</span></div>
             </li>
             <li data-review="d">
               <span class="vin-id" aria-hidden="true">D</span>
               <div><span class="sr">Review D. </span><q>My appointment started <span class="vin-evidence">an hour late.</span></q>
                 <span class="sr" data-step="topic">Grouped under waiting for care.</span>
-                <span class="vin-reason"><b>Outside the theme.</b> The delay is clear. Whether anyone gave an update is unknown.</span></div>
+                <span class="vin-reason" data-rule="wait"><b>Outside the theme.</b> The delay is clear. Whether anyone gave an update is unknown.</span>
+                <span class="vin-reason" data-rule="entrance"><b>Outside the theme.</b> This records a late appointment. The cause is unknown.</span></div>
             </li>
           </ul>
-          <div class="vin-result" data-step="theme"><p><strong>1 of these 4 reviews</strong> explicitly reports waiting without an update.</p><a href="#model-heading">How would we check this rule across 10,000 reviews? <span aria-hidden="true">↓</span></a></div>
+          <div class="vin-result" data-step="theme">
+            <p data-rule="wait"><strong>1 of these 4 reviews</strong> explicitly reports a missing update. If that pattern recurs, the hospital could pilot the check-ins that helped reviewer C.</p>
+            <p data-rule="entrance"><strong>1 of these 4 reviews</strong> reports a wrong turn. A facilities team could walk the signed route with a first-time visitor and look for similar accounts in other reviews.</p>
+            <a href="#model-heading">How would we check for these patterns across 10,000 reviews? <span aria-hidden="true">↓</span></a>
+          </div>
         </fieldset>
         <span class="sr" role="status" data-vin-status></span>
       </section>
       <div class="hero-followup">
-        <p class="answer"><strong>How often do reviewers actually report a missing update?</strong> With TopicLLM, your coding agent groups related reviews. Your team defines what counts and checks whether AI can apply that rule.</p>
-        <div class="hero-actions"><a class="start-link" href="./tutorial/">Try the campaign-post tutorial <span aria-hidden="true">→</span></a><a href="./use/">Start with your data</a></div>
+        <p class="answer"><strong>Two people waited two hours. One couldn’t get an update.</strong> The other said the nurse’s updates helped. TopicLLM brings related reviews together so your team can see differences within a topic, investigate experiences outside it, and test which patterns recur.</p>
+        <div class="hero-actions"><a class="start-link" href="./tutorial/"><span>Try the full worked example <span aria-hidden="true">→</span></span><small>Which themes from Donald Trump’s 2016 campaign tweets recur in his first-term posts?</small></a><a href="./use/">Start with your data</a></div>
       </div>
     </section>
 
     <section class="model" aria-labelledby="model-heading"><div class="wrap">
       <div class="section-intro">
-        <h2 id="model-heading">How do you check the count?</h2>
-        <p>Two researchers independently label a random sample set aside for testing, then resolve disagreements. Does the classifier mistakenly count “an hour late” as a missing update? If it passes the team’s checks, the hospital can track the share of all eligible reviews that report missing updates before and during a pilot of the new check-in routine.</p>
+        <h2 id="model-heading">Which patterns recur across the hospital?</h2>
+        <p>Your coding agent runs the topic model. Researchers read examples from the topics and from reviews left ungrouped. If other visitors describe the same wrong turn, the team can define that pattern in its codebook. Two researchers independently label a held-out sample and resolve disagreements. Once the classifier passes that check, the team can track each theme’s share of eligible reviews before and after a service change.</p>
       </div>
       <figure class="model-figure">
         <picture>

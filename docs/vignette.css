@@ -16,9 +16,9 @@
   text-wrap: balance;
 }
 .vin-example { min-inline-size: 0; margin: 15px 0 0; padding: 0; border: 0; }
-.vin-controls { display: none; }
+.vin-controls, .vin-rules { display: none; }
 .vin-choices { display: flex; flex-wrap: wrap; gap: 3px; }
-.vin-choices input {
+.vin-choices input, .vin-rules input {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -29,7 +29,7 @@
   white-space: nowrap;
   border: 0;
 }
-.vin-choices label,
+.vin-choices label, .vin-rules label,
 .vin-controls button {
   display: inline-flex;
   align-items: center;
@@ -43,7 +43,7 @@
   font: 600 14px/1.2 var(--sans, sans-serif);
   cursor: pointer;
 }
-.vin-choices input:checked + label {
+.vin-choices input:checked + label, .vin-rules input:checked + label {
   border-color: #aec9b5;
   background: #345f4f;
   color: #fffdec;
@@ -64,9 +64,36 @@
   color: #edf1ca;
 }
 .vin-example:has(#vin-theme:checked) .vin-controls button:hover { border-color: #edf1ca; }
-.vin-choices label:hover { border-color: #f2f3d9; }
-.vin-choices input:focus-visible + label,
+.vin-choices label:hover, .vin-rules label:hover { border-color: #f2f3d9; }
+.vin-choices input:focus-visible + label, .vin-rules input:focus-visible + label,
 .vignette :is(button, a):focus-visible { outline: 2px solid #fffbd2; outline-offset: 2px; }
+
+.vin-rules {
+  min-inline-size: 0;
+  margin: 13px 0;
+  padding: 0;
+  border: 0;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  gap: 6px;
+}
+.vin-rules legend {
+  margin: 0 0 5px;
+  padding: 0;
+  color: #f0f4df;
+  font: 650 14px/1.35 var(--sans, sans-serif);
+}
+.vin-rules label { justify-content: start; gap: 7px; }
+.vin-rules label::before {
+  content: "";
+  flex: none;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+.vin-rules input:checked + label::before { border-width: 4px; }
 
 .vin-instructions {
   margin-block: 12px;
@@ -148,15 +175,24 @@
 .vin-result strong { font-weight: 650; }
 .vin-result a { color: #edf1ca; font-weight: 600; }
 
-/* Baseline browsers show the reviews, rules, reasons and final count together. */
+/* In static reading order, identify each rule wherever its decisions appear. */
+.vin-reason[data-rule="wait"]::before { content: "Missing wait updates"; }
+.vin-reason[data-rule="entrance"]::before { content: "Trouble finding the entrance"; }
+.vin-reason[data-rule]::before { display: block; font-weight: 650; }
+.vin-step [data-rule] { display: block; }
+
 @supports selector(:has(input:checked)) {
   .vin-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1px 8px; }
-  .vin-example [data-step], .vin-reason { display: none; }
+  .vin-example [data-step], .vin-example [data-rule], .vin-reason { display: none; }
+  .vin-reason[data-rule]::before { content: none; }
   .vin-step + .vin-step { margin-top: 0; }
   .vin-example:has(#vin-reviews:checked) [data-step="reviews"],
   .vin-example:has(#vin-topic:checked) [data-step="topic"],
   .vin-example:has(#vin-theme:checked) [data-step="theme"],
-  .vin-example:has(#vin-theme:checked) .vin-reason { display: block; }
+  .vin-example:has(#vin-theme:checked) .vin-reason:not([data-rule]),
+  .vin-example:has(#vin-theme:checked):has(#rule-wait:checked) [data-rule="wait"],
+  .vin-example:has(#vin-theme:checked):has(#rule-entrance:checked) [data-rule="entrance"] { display: block; }
+  .vin-example:has(#vin-theme:checked) .vin-rules { display: grid; }
 
   .vin-example:has(#vin-topic:checked) {
     --vin-areas: "main" "a" "c" "d" "other" "b";
@@ -170,10 +206,18 @@
     --vin-main-end: a-end;
     --vin-other-end: b-end;
   }
+  .vin-example:has(#vin-theme:checked):has(#rule-entrance:checked) {
+    --vin-areas: "main" "b" "other" "a" "c" "d";
+    --vin-wide-areas: "main other" "b a" ". c" ". d";
+    --vin-main-end: b-end;
+    --vin-other-end: d-end;
+  }
   .vin-example:has(:is(#vin-topic, #vin-theme):checked) .vin-lane { display: block; }
   .vin-example:has(:is(#vin-topic, #vin-theme):checked) [data-review] { margin-inline: 6px; }
   .vin-example:has(#vin-topic:checked) :is([data-review="d"], [data-review="b"]),
-  .vin-example:has(#vin-theme:checked) :is([data-review="a"], [data-review="b"]) { margin-bottom: 6px; }
+  .vin-example:has(#vin-theme:checked) [data-review="b"],
+  .vin-example:has(#vin-theme:checked):not(:has(#rule-entrance:checked)) [data-review="a"],
+  .vin-example:has(#vin-theme:checked):has(#rule-entrance:checked) [data-review="d"] { margin-bottom: 6px; }
 
   /* Named grid lines keep each continuous outline attached to the reviews it contains. */
   .vin-example:has(:is(#vin-topic, #vin-theme):checked) .vin-board::before,
@@ -195,11 +239,12 @@
     border-color: #688679;
   }
   .vin-example:has(#vin-theme:checked) .vin-evidence {
-    background: #e5e8d9;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .vin-example:has(#vin-theme:checked) [data-review="a"] .vin-evidence { background: #dfedaf; }
+  .vin-example:has(#vin-theme:checked):not(:has(#rule-entrance:checked)) .vin-evidence { background: #e5e8d9; }
+  .vin-example:has(#vin-theme:checked):not(:has(#rule-entrance:checked)) [data-review="a"] .vin-evidence,
+  .vin-example:has(#vin-theme:checked):has(#rule-entrance:checked) [data-review="b"] .vin-evidence { background: #dfedaf; }
 }
 @container vignette (min-width: 28rem) {
   .vin-board {
@@ -213,4 +258,5 @@
   .vin-controls { flex-direction: column; align-items: stretch; gap: 6px; }
   .vin-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .vin-controls button { min-height: 42px; justify-content: space-between; }
+  .vin-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
