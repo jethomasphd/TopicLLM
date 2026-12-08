@@ -1,6 +1,6 @@
 {
  "schema_version": 6,
- "authority": "Maintained protocol for TopicLLM pilot software (release 0.7.0) and its Trump tutorial. The dissertation and original papers are separate, unchanged research.",
+ "authority": "Maintained protocol for TopicLLM pilot software (release 0.7.0) and its Trump tutorial. The original studies appear in the dissertation and in standalone preprints by Jacob E. Thomas.",
  "modes": [
   "historical-research-example",
   "public-trump-tutorial",

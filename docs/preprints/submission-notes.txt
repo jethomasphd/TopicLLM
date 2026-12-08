@@ -1,8 +1,8 @@
 TopicLLM manuscript submission notes
 
-Unzip the collection and select the PDF or editable Word file for the article you are depositing. The manuscript files are supplied exactly as archived. Enter the title, byline, abstract and related links in the deposit form. The full dissertation is supplied as its original PDF. For either chapter preprint, use the five-author byline below and link the dissertation for its appendices.
+Unzip the collection and select the PDF or editable Word file for the article you are depositing. Enter the title, byline, abstract and related links from its record below. For either chapter preprint, link the original dissertation PDF for its appendices.
 
-The two chapter preprints preserve the text of Chapters 4 and 5 from abstract through conclusion. Each standalone edition has its own byline, pagination and reference list drawn from the dissertation bibliography. Both chapter PDFs and their Word files list only Jacob E. Thomas in the embedded author field, although five authors appear on each title page. The dissertation committee reviewed these studies. The separate methodology paper describes the later Python implementation and its Trump tutorial.
+The two standalone chapter preprints by Jacob E. Thomas preserve the text of Chapters 4 and 5 from abstract through conclusion. Each has its own pagination and a reference list drawn from the dissertation bibliography. The dissertation committee reviewed the original studies. The separate methodology paper describes the later Python implementation and its Trump tutorial.
 
 1. Doctoral dissertation
 
@@ -29,7 +29,7 @@ This research contributes to understanding alcohol marketing dynamics across tim
 
 Alcohol Marketing on Twitter During the COVID-19 Pandemic: Theme Identification, Prevalence Comparison, and Sentiment Analysis
 
-Jacob E. Thomas, Dhiraj Murthy, Miguel Pinedo, Alexandra Loukas, Keryn E. Pasch
+Jacob E. Thomas
 Chapter 4 of the dissertation, pp. 148–179. Separate preprint, 27 pages.
 Chapter reader: https://topicllm.dev/studies/1/
 Preprint PDF: https://topicllm.dev/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf
@@ -49,7 +49,7 @@ Discussion: The findings suggest that alcohol companies adopted marketing conten
 
 Alcohol Information Dynamics During Crisis: A Longitudinal Analysis of Bidirectional Influence Between Alcohol Industry Marketing and User-Generated Content on Twitter During the COVID-19 Pandemic
 
-Jacob E. Thomas, Dhiraj Murthy, Miguel Pinedo, Alexandra Loukas, Keryn E. Pasch
+Jacob E. Thomas
 Chapter 5 of the dissertation, pp. 180–205. Separate preprint, 23 pages.
 Chapter reader: https://topicllm.dev/studies/2/
 Preprint PDF: https://topicllm.dev/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf
@@ -65,11 +65,10 @@ Results: Analysis revealed an asymmetrical association. Early potential exposure
 
 Discussion: Findings highlight the unidirectional influence of alcohol industry marketing on user-generated content during crisis periods. The absence of a bidirectional influence underscores industry-driven messaging rather than an industry response to public discourse. Given established links between alcohol marketing and drinking behaviors, these results advocate for strengthened regulatory oversight of digital alcohol advertising during public health crises. Future research should explore the dynamics of alcohol information over extended periods and across diverse crisis contexts.
 
-Affiliations and contact for both chapter preprints
+Author affiliation and contact for both chapter preprints
 
-Jacob E. Thomas, Miguel Pinedo, Alexandra Loukas and Keryn E. Pasch: Department of Kinesiology and Health Education, The University of Texas at Austin, Austin, TX, USA.
-Dhiraj Murthy: School of Journalism and Media, The University of Texas at Austin, Austin, TX, USA.
-Corresponding author: Jacob E. Thomas, jethomasphd@gmail.com.
+Jacob E. Thomas, Department of Kinesiology and Health Education, The University of Texas at Austin, Austin, TX, USA.
+jethomasphd@gmail.com
 
 4. Current software paper
 
@@ -102,5 +101,5 @@ Appendix 4 — LIWC output: https://topicllm.dev/THOMAS-PRIMARY-2025.pdf#page=23
 
 Rights and attribution
 
-The dissertation carries a 2025 copyright notice for Jacob Edward Thomas. The repository describes its inclusion under the terms of its deposit. The repository identifies the software code as MIT-licensed and project-authored documentation and maintained methods as CC BY 4.0 unless separately marked. Existing preprint editions retain their stated terms. Neither chapter preprint states a Creative Commons license. A deposit license choice for those works should reflect the authors' permissions. Third-party quoted posts retain their original rights, and the dissertation research datasets are not distributed with these files.
+The dissertation carries a 2025 copyright notice for Jacob Edward Thomas. The repository describes its inclusion under the terms of its deposit. The repository identifies the software code as MIT-licensed and project-authored documentation and maintained methods as CC BY 4.0 unless separately marked. Existing preprint editions retain their stated terms. Neither chapter preprint states a Creative Commons license. A deposit license choice for either chapter preprint should reflect the author's permissions. Third-party quoted posts retain their original rights, and the dissertation research datasets are not distributed with these files.
 Material-specific terms: https://github.com/jethomasphd/TopicLLM/blob/main/LICENSE-CONTENT.md

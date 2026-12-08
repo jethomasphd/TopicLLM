@@ -36,10 +36,6 @@ references:
     year: 2026
     authors:
       - {family-names: Thomas, given-names: Jacob E.}
-      - {family-names: Murthy, given-names: Dhiraj}
-      - {family-names: Pinedo, given-names: Miguel}
-      - {family-names: Loukas, given-names: Alexandra}
-      - {family-names: Pasch, given-names: Keryn E.}
   - type: article
     title: "Alcohol Information Dynamics During Crisis: A Longitudinal Analysis of Bidirectional Influence Between Alcohol Industry Marketing and User-Generated Content on Twitter During the COVID-19 Pandemic"
     url: "https://topicllm.dev/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf"
@@ -47,10 +43,6 @@ references:
     year: 2026
     authors:
       - {family-names: Thomas, given-names: Jacob E.}
-      - {family-names: Murthy, given-names: Dhiraj}
-      - {family-names: Pinedo, given-names: Miguel}
-      - {family-names: Loukas, given-names: Alexandra}
-      - {family-names: Pasch, given-names: Keryn E.}
   - type: thesis
     title: "Alcohol Marketing on Social Media During the COVID-19 Pandemic: Historical Perspectives, Modern Evidence, and Future Regulation"
     thesis-type: "Doctoral dissertation"

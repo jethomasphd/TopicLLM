@@ -1,6 +1,6 @@
 {
   "baseline_commit": "16a2f53",
-  "policy": "Preserve the original bytes of the dissertation, its chapter preprints in both formats and its three code supplements.",
+  "policy": "Preserve the original dissertation and its three code supplements. Verify the current standalone chapter preprints in PDF and Word at their established filenames.",
   "files": [
     {
       "path": "S1_bertopic_optimization.txt",
@@ -24,25 +24,25 @@
     },
     {
       "path": "docs/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.docx",
-      "bytes": 320898,
-      "sha256": "64d5030b568c3582027d664938ea55b4068d6952cdf5228919c00bcb17ba1956"
+      "bytes": 320814,
+      "sha256": "66802987964342f46e409a5c59a9450338ff02d7f53a47cff4cfd85e2ed0c9a1"
     },
     {
       "path": "docs/preprints/Thomas_et_al_Paper1_Alcohol_Marketing_on_Twitter_During_COVID-19.pdf",
-      "bytes": 375799,
-      "sha256": "40d7f1f70f22eda69d8dc23033351e2ff6b512e19b26aa7aeed4af52fcb37a15"
+      "bytes": 378101,
+      "sha256": "8df09e10b88025041526b9f357c82f834c2fd034093ee60f2c6bb1afd52c29ae"
     },
     {
       "path": "docs/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.docx",
-      "bytes": 178061,
-      "sha256": "1c6d6ee72bf4c27ec77fea62bb20559e0e4e402a7ab2f4b2d77b6dee09522ab4"
+      "bytes": 177966,
+      "sha256": "149676f0a518a5fa1122e5ba665be930cc7a50726fae3985ecc1e1173db74be8"
     },
     {
       "path": "docs/preprints/Thomas_et_al_Paper2_Alcohol_Information_Dynamics_During_Crisis.pdf",
-      "bytes": 318066,
-      "sha256": "9396c87774c3a5e4d4f6c4a59f51c77a8d21897b4c24a8a7939d15ca5f60862b"
+      "bytes": 320562,
+      "sha256": "b70ab926268e597424a64a109a34ec6a9b09695249c95de15a4ff0c96a486781"
     }
   ],
-  "byte_basis": "Original Git blob bytes at baseline commit; text supplements use LF line endings on every platform.",
+  "byte_basis": "The dissertation and three supplements use the original Git blob bytes at baseline_commit. Text supplements use LF line endings on every platform. The chapter preprint entries identify the downloadable PDF and Word editions.",
   "baseline_history": "The baseline identifier refers to the original history before dataset withdrawal. Content hashes remain the verification basis."
 }

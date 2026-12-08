@@ -50,9 +50,9 @@ Discovery needs `python -m pip install ".[ml]"` and runs locally. On the OpenAI 
 
 ## The research library
 
-The current methodology paper at /paper/ explains the implemented workflow. The research library at /research/ links the complete dissertation and both archived chapter preprints. The four manuscripts can be downloaded together at /downloads/topicllm-manuscripts.zip, with Word files for the three articles. The submission notes at /preprints/submission-notes.txt give the bylines, abstracts and links to the dissertation appendices. The readers at /studies/1/ and /studies/2/ show Chapters 4 and 5 directly from the original dissertation PDF.
+The current methodology paper at /paper/ explains the implemented workflow. The research library at /research/ links the complete dissertation and the two standalone chapter preprints by Jacob E. Thomas. The four manuscripts can be downloaded together at /downloads/topicllm-manuscripts.zip, with Word files for the three articles. The submission notes at /preprints/submission-notes.txt give the bylines, abstracts and links to the dissertation appendices. The readers at /studies/1/ and /studies/2/ show Chapters 4 and 5 directly from the original dissertation PDF.
 
-The original research at /research/ comprises the dissertation (2025) and two studies (chapters 4 and 5), preserved unchanged. Use dissertation page excerpts for exact claims about that work. Don't transfer its results to the Trump tutorial, which is a walkthrough on new data, not a reproduction. The studies were reviewed by a dissertation committee, which is not journal peer review, and the method has not been independently replicated.
+Use page excerpts from the original 2025 dissertation for exact claims about its two studies. Don't transfer its results to the Trump tutorial, which is a walkthrough on new data, not a reproduction. The studies were reviewed by a dissertation committee, which is not journal peer review, and the method has not been independently replicated.
 
 ## How to answer
 

@@ -62,7 +62,7 @@ The `docs` extra pins the tools used to rebuild the guide index and the paper PD
 
 Keep exactly one wheel for the version declared in `pyproject.toml`; older versions are ignored. The packager includes source, selected public Trump data and licenses, excludes private runs and credentials, and writes the served wheel's download hash. Full repository downloads use GitHub's current-main archive; record its commit for an analysis. The locally generated source ZIP is excluded from static hosting because accumulated research evidence can exceed Cloudflare's [25 MiB per-file limit](https://developers.cloudflare.com/workers/platform/limits/).
 
-The build copies `docs`, PDF.js and the archival sources into `dist` and verifies every hash in `source-integrity.json`. The manifest protects the original dissertation, both chapter preprints in PDF and Word, and the three dissertation code supplements. Publish the built `dist` directory. CI installs the wheel outside the checkout and runs the offline quickcheck on Windows/Ubuntu and Python 3.11/3.12.
+The build copies `docs`, PDF.js and the archival sources into `dist` and verifies every hash in `source-integrity.json`. The original dissertation and its three code supplements retain their archival checksums. The four chapter-preprint checksums identify the published PDF and Word editions. Publish the built `dist` directory. CI installs the wheel outside the checkout and runs the offline quickcheck on Windows/Ubuntu and Python 3.11/3.12.
 
 ## Secrets and endpoints
 
@@ -101,7 +101,7 @@ Operator research has separate daily/monthly caps, twelve concurrent calls and a
 
 ## Check and operate
 
-After deployment, run the tutorial's two lab exercises (name a topic, code five posts) and ask the guide one question. Inspect the API responses for model, request ID and token usage, and retain the smoke-test record. Verify guided calculations, original chapter checksums, downloads and the reproduction guide. A controlled duplicate-ID smoke check should produce only one provider charge. Repeat these checks after changes to Worker code or bindings.
+After deployment, run the tutorial's two lab exercises (name a topic, code five posts) and ask the guide one question. Inspect the API responses for model, request ID and token usage, and retain the smoke-test record. Verify guided calculations, dissertation and preprint checksums, downloads and the reproduction guide. A controlled duplicate-ID smoke check should produce only one provider charge. Repeat these checks after changes to Worker code or bindings.
 
 `/api/health` returns HTTP 200 when configuration and storage work. This does not mean every visitor or the site has remaining allowance. Privately set `TOPICLLM_RESEARCH_TOKEN` in your shell environment, then inspect aggregate counters:
 
