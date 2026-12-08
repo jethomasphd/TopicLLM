@@ -6,7 +6,7 @@ The [homepage](https://topicllm.dev/) introduces the research question and the f
 
 | Path | What it is |
 |---|---|
-| `index.html`, `home.css`, `vignette.css`, `js/vignette.js`, `js/home.js` | Researcher homepage with the fictional bus-route example, the README workflow diagram, the original Study 1 chart and the coding-agent instructions |
+| `index.html`, `home.css`, `vignette.css`, `js/vignette.js`, `js/home.js` | Researcher homepage with the fictional hospital review example, the README workflow diagram, the original Study 1 chart and the coding-agent instructions |
 | `tutorial/`, `use/`, `research/`, `paper/`, `privacy/`, `studies/` | Interior pages. Their shared navigation is stamped in by `scripts/site_shell.py` |
 | `style.css`, `guide.css`, `source-reader.css` | One site stylesheet, the Ask panel and the dissertation chapter reader |
 | `js/site.js`, `js/lab.js`, `js/guide.js` | Shared behavior, the tutorial's live lab, and the Ask guide |

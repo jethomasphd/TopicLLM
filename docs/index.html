@@ -6,11 +6,11 @@
   <link rel="canonical" href="https://topicllm.dev/">
   <link rel="icon" href="./assets/topicllm-mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="TopicLLM · 10,000 posts. What keeps coming up?">
-  <meta property="og:description" content="Discover themes in short texts with machine learning. Researchers define what counts and test the AI’s labels before reporting how common a theme is.">
+  <meta property="og:title" content="TopicLLM · 10,000 reviews. What should we change?">
+  <meta property="og:description" content="Follow four fictional hospital reviews from a proposed topic to a theme you can define, check and count with TopicLLM.">
   <meta property="og:url" content="https://topicllm.dev/">
-  <title>TopicLLM · 10,000 posts. What keeps coming up?</title>
-  <meta name="description" content="Explore how TopicLLM groups short texts, keeps researchers in charge of interpretation, and checks AI labels against independent human coding.">
+  <title>TopicLLM · 10,000 reviews. What should we change?</title>
+  <meta name="description" content="How could a hospital use its Google reviews to improve service? Try a fictional example and see how researchers use TopicLLM to define, check and measure themes in short texts.">
   <link rel="stylesheet" href="./home.css">
   <link rel="stylesheet" href="./vignette.css">
 </head>
@@ -24,56 +24,62 @@
     <section class="hero wrap" aria-labelledby="hook">
       <div class="hero-copy">
         <p class="context-label">Open-source text analysis for researchers</p>
-        <h1 id="hook">10,000 posts.<br><em>What keeps coming&nbsp;up?</em></h1>
-        <p class="lead">Imagine your city proposes a bus schedule change. You could spend weeks reading the replies. An AI summary might say “better service.” Did riders ask for shorter waits, or a way home after a late shift?</p>
-        <p class="answer">TopicLLM finds related posts. <strong>You decide what counts as a theme.</strong> Your coding agent runs the analysis. Your team checks the AI’s labels against human readers before reporting how common each theme is.</p>
+        <h1 id="hook">10,000 reviews.<br><em>What should we&nbsp;change?</em></h1>
+        <p class="lead">Imagine you lead patient experience at a large hospital. You paste its Google reviews into an AI chat and ask, “What should we improve first?”</p>
+        <div class="ai-example">
+          <p class="reply-label">One possible AI reply</p>
+          <blockquote>“Reviewers mention long waits and uncertainty about when they’ll be seen. They appreciate staff who keep them informed. Try giving people an estimate at check-in and updating them if it changes.”</blockquote>
+        </div>
+        <p class="answer"><strong>How many reviews actually describe waiting without an update?</strong> With TopicLLM, your coding agent groups related reviews. Your team defines what counts and checks whether the AI can apply that rule to the rest.</p>
         <div class="hero-actions"><a class="start-link" href="./tutorial/">Try the worked tutorial <span aria-hidden="true">→</span></a><a href="./use/">Start with your data</a></div>
       </div>
       <section class="vignette" data-vignette aria-labelledby="vignette-title">
-        <p class="vin-eyebrow">Fictional public comments</p>
-        <h2 id="vignette-title">Should Route 8 end service earlier?</h2>
+        <p class="vin-eyebrow">Four fictional Google reviews</p>
+        <h2 id="vignette-title">What happened in the waiting room?</h2>
         <fieldset class="vin-example">
-          <legend class="vin-sr">Explore the three steps of the Route 8 example</legend>
+          <legend class="vin-sr">Follow the hospital reviews from the original text to a topic and a researcher-defined theme</legend>
           <div class="vin-choices">
             <input type="radio" name="vignette-stage" id="vin-posts" value="posts" checked>
-            <label for="vin-posts">Posts</label>
+            <label for="vin-posts">Reviews</label>
             <input type="radio" name="vignette-stage" id="vin-topic" value="topic">
             <label for="vin-topic">Topic</label>
             <input type="radio" name="vignette-stage" id="vin-theme" value="theme">
             <label for="vin-theme">Theme</label>
           </div>
           <div class="vin-pages">
-            <section class="vin-page" data-vin-panel="posts" aria-label="Original posts">
+            <section class="vin-page" data-vin-panel="posts" aria-label="Original reviews">
+              <p class="vin-copy">Compare the first two reviews. Both people waited two hours. What made their experiences different?</p>
               <ul class="vin-posts">
-                <li><q>I finish work at 11 p.m. How will I get home if the last bus leaves at ten?</q></li>
-                <li><q>I take Route 8 to my overnight shift at the hospital.</q></li>
-                <li><q>Could buses run more often on Saturdays?</q></li>
-                <li><q>Will the fare go up?</q></li>
+                <li><q>I waited two hours. Nobody could tell me when I’d be seen.</q></li>
+                <li><q>We waited two hours, but our nurse kept us posted. That helped.</q></li>
+                <li><q>My appointment started an hour late.</q></li>
+                <li><q>I followed the signs and ended up at the staff entrance.</q></li>
               </ul>
             </section>
             <section class="vin-page" data-vin-panel="topic" aria-labelledby="vin-topic-title">
-              <p class="vin-note">A possible grouping</p>
-              <h3 id="vin-topic-title">Bus schedules</h3>
-              <p class="vin-copy">These riders all mention timing.</p>
+              <p class="vin-note">A topic the software might propose</p>
+              <h3 id="vin-topic-title">Waiting for care</h3>
+              <p class="vin-copy">TopicLLM groups reviews with similar meanings. A language model suggests a name. These three fit together because each describes a delay before care.</p>
               <ul class="vin-cluster">
-                <li><q>the last bus leaves at ten</q></li>
-                <li><q>my overnight shift</q></li>
-                <li><q>more often on Saturdays</q></li>
+                <li><q>I waited two hours.</q></li>
+                <li><q>We waited two hours, but our nurse kept us posted.</q></li>
+                <li><q>My appointment started an hour late.</q></li>
               </ul>
-              <p class="vin-aside">The fourth rider asks about the fare.</p>
+              <p class="vin-aside">The fourth review concerns directions. Now look inside the waiting group. Which reviews describe a gap in communication?</p>
             </section>
             <section class="vin-page" data-vin-panel="theme" aria-labelledby="vin-theme-title">
-              <p class="vin-note">A rule written by researchers</p>
-              <h3 id="vin-theme-title">Night-shift travel</h3>
-              <p class="vin-copy">Include a post when it connects a bus journey to getting to or from work at night.</p>
+              <p class="vin-note">A theme your team defines</p>
+              <h3 id="vin-theme-title">Waiting without an update</h3>
+              <p class="vin-copy">Count a review when the writer describes waiting for care and explicitly says they lacked an explanation or update.</p>
               <dl class="vin-boundary">
-                <div><dt>Include</dt><dd><q>I take Route 8 to my overnight shift at the hospital.</q></dd></div>
-                <div><dt>Exclude</dt><dd><q>Could buses run more often on Saturdays?</q> This asks about frequency alone.</dd></div>
+                <div><dt>Include</dt><dd><q>Nobody could tell me when I’d be seen.</q></dd></div>
+                <div><dt>Exclude</dt><dd><q>our nurse kept us posted.</q> Same wait, regular updates.</dd></div>
               </dl>
+              <details class="vin-check"><summary><q>My appointment started an hour late.</q> Does it count?</summary><p>Leave it out of this theme. The review establishes a delay. Whether anyone gave an update is unknown.</p></details>
             </section>
           </div>
         </fieldset>
-        <div class="vin-action" hidden><button type="button" data-vin-next>See the candidate topic <span aria-hidden="true">→</span></button></div>
+        <div class="vin-action" hidden><button type="button" data-vin-next>See how the reviews group <span aria-hidden="true">→</span></button></div>
         <span class="vin-sr" role="status" data-vin-status></span>
       </section>
     </section>
@@ -81,7 +87,7 @@
     <section class="model" aria-labelledby="model-heading"><div class="wrap">
       <div class="section-intro">
         <h2 id="model-heading">Who decides what counts?</h2>
-        <p>A topic is a group of texts that use similar language. A theme is an idea you can define well enough for someone else to recognize. You might ask which barriers patients describe in survey answers, or how often renters mention repairs in public comments.</p>
+        <p>Two researchers independently label a random sample set aside for testing, then resolve disagreements. Does the classifier mistakenly count “an hour late” as a missing update? If it passes the team’s checks, the hospital can track the share of all eligible reviews that report missing updates before and during a pilot of the new check-in routine.</p>
       </div>
       <figure class="model-figure">
         <picture>
@@ -95,7 +101,7 @@
       <div class="evidence-copy">
         <p class="context-label">The research behind TopicLLM</p>
         <h2 id="evidence-heading">What did alcohol brands talk about when the pandemic began?</h2>
-        <p>The method grew out of Jacob E. Thomas’s doctoral research at UT Austin. In the first study, researchers examined 5,872 Twitter posts from 11 alcohol companies to see how their messages changed around the start of COVID-19.</p>
+        <p>The method grew out of doctoral research at UT Austin. In the first study, researchers examined 5,872 Twitter posts from 11 alcohol companies to see how their messages changed around the start of COVID-19.</p>
         <p>Posts about alcohol delivery and drinking in isolation went from <strong>9.1%</strong> of brand posts before the early pandemic response to <strong>17.4%</strong> during it. Choose a theme to see how its share changed across all three periods.</p>
         <a href="./studies/1/">Read the original dissertation chapter <span aria-hidden="true">→</span></a>
       </div>
@@ -127,8 +133,8 @@
       <ol class="steps" role="list">
         <li><div><h3><a href="https://github.com/jethomasphd/TopicLLM/fork">Fork the repository</a></h3><p>Make your own copy of TopicLLM on GitHub. Clone it and open the local folder in your coding agent.</p></div></li>
         <li><div><h3>Add your texts</h3><p>Save one text per row in <code>private/responses.csv</code>. Git ignores the <code>private/</code> folder.</p><pre class="csv-sample" aria-label="Example CSV with a text column"><code>text
-"Will the fare go up?"
-"Could buses run more often on Saturdays?"</code></pre></div></li>
+"I waited two hours. Nobody could tell me when I’d be seen."
+"My appointment started an hour late."</code></pre></div></li>
         <li><div><h3>Give your agent the task</h3><p>Paste the instruction into your agent to start with the free check.</p>
           <div class="copy-line"><button class="copy" id="copy" type="button" hidden>Copy instruction</button><span class="feedback" role="status" id="feedback"></span></div>
           <details id="prompt-details"><summary>Read the instruction</summary><p id="instruction">Run TopicLLM on private/responses.csv. Follow AGENTS.md and REPRODUCE.md. Ask about my research question and text column. Run the free check. Show me the plan, estimated cost, and what data would go to the model provider. Get my approval before paid calls. Run the scripts and pause at each human review.</p></details>
@@ -139,7 +145,7 @@
       <div class="wrap">
         <h2 id="method-heading">What makes a count worth reporting?</h2>
         <div>
-          <p>BERTopic groups similar texts. A language model proposes names, and researchers turn those suggestions into a codebook. Two researchers independently label a sample reserved for testing, then resolve disagreements. Comparing the classifier with their decisions shows which themes it misses. Your team decides whether the counts hold up.</p>
+          <p>Whether you’re studying reviews, survey answers or social posts, BERTopic groups similar texts. A language model proposes names, and researchers turn those suggestions into a codebook. Two researchers independently label a sample reserved for testing, then resolve disagreements. Comparing the classifier with their decisions shows which themes it misses. Your team decides whether the counts hold up.</p>
           <a href="./paper/">Read the methodology paper <span aria-hidden="true">→</span></a>
         </div>
       </div>

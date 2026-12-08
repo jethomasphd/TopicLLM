@@ -27,6 +27,9 @@ h1 em { color:var(--green); font-weight:400; }
 .context-label { margin:0 0 15px; color:var(--green); font:600 13px/1.35 var(--sans); letter-spacing:.035em; }
 .lead { margin-top:21px; font-size:clamp(18px,1.45vw,21px); line-height:1.48; max-width:46ch; color:var(--ink); }
 .answer { margin-top:13px; max-width:52ch; color:var(--muted); line-height:1.5; }
+.ai-example { max-width:50ch; margin-block:16px; padding:2px 0 2px 14px; border-left:3px solid var(--rule); }
+.reply-label { color:var(--green); font:650 13px/1.4 var(--sans); }
+.ai-example blockquote { margin:4px 0 0; color:var(--ink); font:400 clamp(17px,1.45vw,20px)/1.4 var(--serif); }
 .answer strong,.evidence-copy strong { color:var(--ink); font-weight:650; }
 .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin-top:23px; }
 .hero-actions a { font-weight:640; }

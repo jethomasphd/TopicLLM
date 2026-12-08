@@ -3,21 +3,30 @@ for (const example of document.querySelectorAll('[data-vignette]')) {
   const choices = [...example.querySelectorAll('input[name="vignette-stage"]')];
   const next = example.querySelector('[data-vin-next]');
   const status = example.querySelector('[data-vin-status]');
-  const actions = ['See the candidate topic', 'See the theme rule', 'Back to the posts'];
-  const descriptions = ['Original posts', 'Candidate topic: bus schedules', 'Human-defined theme: night-shift travel'];
+  const actions = ['See how the reviews group', 'Define the theme', 'Back to the reviews'];
   const selected = () => choices.findIndex(choice => choice.checked);
   function update() {
     next.firstChild.textContent = actions[selected()] + ' ';
   }
-  for (const choice of choices) choice.addEventListener('change', update);
+  for (const choice of choices) {
+    choice.addEventListener('change', () => {
+      // A focused native radio already announces its new selection.
+      status.textContent = '';
+      update();
+    });
+  }
   next.addEventListener('click', () => {
     const index = (selected() + 1) % choices.length;
-    choices[index].checked = true;
+    const choice = choices[index];
+    choice.checked = true;
     update();
-    status.textContent = descriptions[index];
+    const panel = example.querySelector('[data-vin-panel="' + choice.value + '"]');
+    const labelledBy = panel.getAttribute('aria-labelledby');
+    const label = document.getElementById(labelledBy)?.textContent || panel.getAttribute('aria-label');
+    status.textContent = (label || panel.querySelector('h3')?.textContent || choice.labels[0].textContent).trim();
   });
   update();
-  next.parentElement.hidden = false;
+  next.parentElement.hidden = !CSS.supports('selector(:has(input:checked))');
   window.addEventListener('pageshow', update);
 
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

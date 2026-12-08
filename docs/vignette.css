@@ -1,4 +1,4 @@
-/* The public-comments example keeps its paper and ink palette in either scheme. */
+/* The example keeps its paper and ink palette in either color scheme. */
 .vignette {
   min-width: 0;
   margin: 0;
@@ -21,7 +21,7 @@
   text-wrap: balance;
 }
 .vin-example { min-inline-size: 0; margin: 17px 0 0; padding: 0; border: 0; }
-.vin-choices { display: flex; gap: 4px; margin: 0 0 10px; }
+.vin-choices { display: none; flex-wrap: wrap; gap: 4px; margin: 0 0 10px; }
 .vin-sr, .vin-choices input {
   position: absolute;
   width: 1px;
@@ -59,14 +59,16 @@
 }
 /* All three stages remain readable in browsers without relational selectors. */
 @supports selector(:has(input:checked)) {
-  .vin-pages { gap: 0; }
-  .vin-page { grid-area: 1 / 1; visibility: hidden; }
+  .vin-choices { display: flex; }
+  .vin-pages { display: block; }
+  .vin-page { display: none; }
   .vin-example:has(#vin-posts:checked) [data-vin-panel="posts"],
   .vin-example:has(#vin-topic:checked) [data-vin-panel="topic"],
-  .vin-example:has(#vin-theme:checked) [data-vin-panel="theme"] { visibility: visible; }
+  .vin-example:has(#vin-theme:checked) [data-vin-panel="theme"] { display: block; }
 }
 .vin-posts, .vin-cluster { list-style: none; margin: 0; padding: 0; }
-.vin-posts { display: grid; height: 100%; }
+.vin-page .vin-copy + .vin-posts { margin-top: 11px; border-top: 1px solid #d8d7c5; }
+.vin-page .vin-copy + .vin-posts li:first-child { padding-top: 9px; }
 .vin-posts li {
   display: flex;
   align-items: center;
@@ -95,6 +97,24 @@
 .vin-boundary div { display: grid; grid-template-columns: 48px 1fr; align-items: baseline; gap: 8px; padding-top: 7px; }
 .vin-boundary div + div { margin-top: 6px; border-top: 1px solid #d8d7c5; }
 .vin-boundary dd { margin: 0; font: 400 14px/1.4 var(--sans, sans-serif); }
+.vignette .vin-check {
+  margin: 13px 0 0;
+  border: 1px solid #b6c9ae;
+  border-radius: 4px;
+  background: #edf2e3;
+  color: #213f31;
+}
+.vin-check > summary {
+  padding: 8px 11px;
+  color: #174c39;
+  font: 650 15px/1.4 var(--sans, sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+}
+.vin-check > summary:hover { text-decoration: underline; text-underline-offset: .18em; }
+.vin-check > summary:focus-visible { outline: 2px solid #145f49; outline-offset: 2px; }
+.vin-check[open] > summary { border-bottom: 1px solid #ccdac7; }
+.vin-check > p { margin: 8px 11px; font: 400 15px/1.4 var(--sans, sans-serif); }
 .vin-action { text-align: right; margin-top: 9px; }
 .vin-action[hidden] { display: none; }
 .vin-action button {
