@@ -9,6 +9,8 @@ TopicLLM is open-source Python software for descriptive content analysis of surv
 
 ## Papers and downloads
 
+The PDF and Word files for all three articles are in [`docs/preprints/`](docs/preprints/). The full dissertation PDF is at the repository root.
+
 | Work | What it covers | Manuscript |
 |---|---|---|
 | **Full dissertation** · Jacob Edward Thomas, UT Austin, 2025 | *Alcohol Marketing on Social Media During the COVID-19 Pandemic*. Includes both studies, their references and the appendices. | [PDF · 304 pages](THOMAS-PRIMARY-2025.pdf?raw=true) |

@@ -209,29 +209,6 @@ def fig_finding() -> str:
                "sample of 250 posts, with 95% confidence intervals.")
 
 
-def fig_proof() -> str:
-    """The residual on the same 250 posts (humans vs classifier), plus the classifier on all posts."""
-    data, rows = prevalence_rows()
-    human = data["headline"]["human_residual_share"]
-    same = data["headline"]["classifier_residual_share_in_sample"]
-    model = data["headline"]["classifier_residual_share"]
-    W, H, L, R = 960, 250, 280, 90
-    scale = lambda v: (W - L - R) * v / 0.45
-    body = [text(0, 22, "Posts that fit no campaign theme", "ink", 16, weight=600)]
-    bars = [("Two human coders · 250 posts", human, "accent"), ("Classifier · the same 250 posts", same, "amber"),
-            ("Classifier · all 26,239 posts", model, "grey")]
-    for i, (label, value, role) in enumerate(bars):
-        y = 46 + i * 58
-        body.append(text(L - 16, y + 25, label, "ink", 15, "end", 500))
-        body.append(rect(L, y, W - L - R, 36, "greysoft", rx=6))
-        body.append(rect(L, y, scale(value), 36, role, rx=6))
-        body.append(text(L + scale(value) + 12, y + 25, pct(value), "ink2" if role == "grey" else role, 19, weight=700))
-    body.append(text(L, H - 10, "Human coders and classifier on one random sample of first-term posts; grey: the classifier on every post.", "muted", 12))
-    return svg(W, H, body, "The check that caught the classifier",
-               f"Share of first-term posts that fit no campaign theme. On the same 250 posts: {pct(human)} by two human coders, "
-               f"{pct(same)} by the classifier. On all 26,239 posts the classifier said {pct(model)}.")
-
-
 def fig_compare() -> str:
     """Per theme: human sample vs the classifier's corpus shares."""
     data, rows = prevalence_rows()
@@ -381,27 +358,6 @@ def fig_finding_narrow() -> str:
                "Share of first-term posts per campaign theme, human-coded random sample of 250, with 95% intervals.")
 
 
-def fig_proof_narrow() -> str:
-    data, rows = prevalence_rows()
-    human = data["headline"]["human_residual_share"]
-    same = data["headline"]["classifier_residual_share_in_sample"]
-    model = data["headline"]["classifier_residual_share"]
-    W, H, L = 400, 290, 4
-    scale = lambda v: (W - 70) * v / 0.45
-    body = [text(L, 18, "Posts that fit no campaign theme", "ink", 16, weight=600)]
-    bars = [("Two human coders · 250 posts", human, "accent"), ("Classifier · the same 250 posts", same, "amber"),
-            ("Classifier · all 26,239 posts", model, "grey")]
-    for i, (label, value, role) in enumerate(bars):
-        y = 40 + i * 76
-        body.append(text(L, y + 14, label, "ink", 14, weight=500))
-        body.append(rect(L, y + 22, W - 70, 32, "greysoft", rx=6))
-        body.append(rect(L, y + 22, scale(value), 32, role, rx=6))
-        body.append(text(L + scale(value) + 8, y + 45, pct(value), "ink2" if role == "grey" else role, 17, weight=700))
-    return svg(W, H, body, "The check that caught the classifier",
-               f"Fits no campaign theme on the same 250 posts: {pct(human)} by two human coders, {pct(same)} by the classifier; "
-               f"{pct(model)} by the classifier on all posts.")
-
-
 def fig_compare_narrow() -> str:
     data, rows = prevalence_rows()
     W, L, R, rowh, top = 400, 4, 52, 58, 52
@@ -426,9 +382,8 @@ def fig_compare_narrow() -> str:
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     figures = {"pipeline": fig_pipeline(), "selection": fig_selection(), "finding": fig_finding(),
-               "proof": fig_proof(), "compare": fig_compare(), "confusion": fig_confusion(), "naming": fig_naming(),
+               "compare": fig_compare(), "confusion": fig_confusion(), "naming": fig_naming(),
                "pipeline-narrow": fig_pipeline_narrow(), "finding-narrow": fig_finding_narrow(),
-               "proof-narrow": fig_proof_narrow(),
                "compare-narrow": fig_compare_narrow()}
     for name, content in figures.items():
         (OUT / f"{name}.svg").write_text(content, encoding="utf-8", newline="\n")
